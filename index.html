@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Sunny Kharel — SCS Officer, Government of Sikkim</title>
+<title>सन्नी खरेल</title>
 <meta name="description" content="Sunny Kharel — Deputy Secretary, Home Department, Government of Sikkim. Sikkim Civil Service Officer since 2017."/>
 <meta name="robots" content="index, follow"/>
 
@@ -11,7 +11,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff"/>
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin"/>
 <!-- CSP: allows own origin, Google Fonts, Open Library covers, cdnfonts -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.cdnfonts.com https://fonts.gstatic.com; font-src 'self' https://fonts.gstatic.com https://fonts.cdnfonts.com; img-src 'self' data: https://covers.openlibrary.org https://openlibrary.org; script-src 'self' 'unsafe-inline'; connect-src 'self' https://openlibrary.org;"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.cdnfonts.com https://fonts.gstatic.com; font-src 'self' https://fonts.gstatic.com https://fonts.cdnfonts.com; img-src 'self' data: https://covers.openlibrary.org https://openlibrary.org https://api.qrserver.com https://i.ytimg.com https://upload.wikimedia.org https://images.unsplash.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://openlibrary.org https://wttr.in;"/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -96,6 +96,13 @@ button{cursor:pointer;font-family:inherit;border:none;background:none;outline:no
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-thumb{background:var(--pro-mid);border-radius:4px}
 ::selection{background:var(--ink);color:#fff}
+/* Justified text throughout */
+p,.body,.tl-body,.stl-body,.now-card-body,.gs-sub,.pc-row-val,
+.ci-note,.a-body p,.bc-exc,.pn,.lib-intro p{
+  text-align:justify;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
 
 /* ── Scroll animations ── */
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -207,7 +214,7 @@ button{cursor:pointer;font-family:inherit;border:none;background:none;outline:no
 /* ════════════════════════════════════════════════════════
    STATS (Professional)
 ════════════════════════════════════════════════════════ */
-.stats-strip{background:var(--forest)}
+.stats-strip{background:linear-gradient(155deg,var(--hero-a) 0%,var(--hero-b) 50%,var(--hero-a) 100%);background-size:200% 200%;animation:dawnShift 22s ease-in-out infinite;position:relative;overflow:hidden}
 .stats-in{max-width:var(--max);margin:0 auto;padding:2.5rem 3rem;display:grid;grid-template-columns:repeat(4,1fr)}
 .si{padding:0 2rem;border-left:1px solid rgba(255,255,255,.1)}
 .si:first-child{padding-left:0;border-left:none}
@@ -588,14 +595,14 @@ footer{background:var(--forest);padding:2.75rem 3rem;display:flex;align-items:ce
   position:fixed;inset:0;z-index:8000;
   display:flex;align-items:stretch;
   overflow:hidden;
-  transition:opacity .65s ease,transform .65s ease;
+  transition:opacity .6s ease;
+  will-change:opacity;
 }
 #gate.exiting{
   opacity:0;
-  transform:scale(1.03);
   pointer-events:none;
 }
-#gate.gone{display:none}
+#gate.gone{display:none !important;pointer-events:none}
 
 /* ── Gate sides ── */
 .gs{
@@ -627,13 +634,13 @@ footer{background:var(--forest);padding:2.75rem 3rem;display:flex;align-items:ce
   opacity:.038;
   mix-blend-mode:overlay;
 }
-/* Grid overlay — professional left side only */
+/* Grid overlay — professional left side only, hover-only, reduced opacity */
 .gs-grid{
   position:absolute;inset:0;pointer-events:none;overflow:hidden;
   opacity:0;
-  transition:opacity .55s ease;
+  transition:opacity .7s ease;
 }
-#gs-pro:hover .gs-grid{opacity:1}
+#gs-pro:hover .gs-grid{opacity:.6}
 .gs-grid-svg{width:100%;height:100%}
 
 /* Organic motion layer — personal right side */
@@ -841,16 +848,102 @@ body.gate-done #progRing{
    Stats strip and hero are professional context.
 ══════════════════════════════════════════════════════════ */
 
+/* ── Personal stat cards (Tiger PWA-inspired, replaces counter strip in personal) ── */
+#pers-stats{
+  background:var(--ink);
+  padding:0;
+  position:relative;
+  overflow:hidden;
+}
+#pers-stats::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.03) 0%,transparent 60%);
+  pointer-events:none;
+}
+.pers-stats-grid{
+  max-width:var(--max);margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;
+}
+.pers-stat-card{
+  padding:2.5rem 2rem;
+  border-right:1px solid rgba(255,255,255,.07);
+  position:relative;
+}
+.pers-stat-card:last-child{border-right:none}
+.psc-label{
+  font-size:.58rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.35);margin-bottom:.75rem;
+}
+.psc-value{
+  font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);
+  color:rgba(255,255,255,.92);line-height:1;letter-spacing:-.03em;
+  margin-bottom:.4rem;
+}
+.psc-sub{
+  font-size:.75rem;color:rgba(255,255,255,.38);line-height:1.5;
+}
+.psc-bar{
+  height:2px;background:rgba(255,255,255,.08);
+  margin-top:1.2rem;border-radius:1px;overflow:hidden;
+}
+.psc-bar-fill{
+  height:100%;background:rgba(255,255,255,.35);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 1.4s cubic-bezier(.22,1,.36,1);
+  border-radius:1px;
+}
+.psc-bar-fill.animated{transform:scaleX(1)}
+@media(max-width:600px){.pers-stats-grid{grid-template-columns:1fr 1fr}.pers-stat-card:nth-child(2){border-right:none}.pers-stat-card{padding:1.75rem 1.25rem}}
+
+/* ── Personal hero ── */
+.hero-pers{
+  background:linear-gradient(155deg,#1a140e 0%,#2e1e10 35%,#3e2c18 62%,#2a1c0c 100%);
+  background-size:200% 200%;
+  animation:dawnShift 22s ease-in-out infinite;
+}
+
+/* Rotating silhouette panels */
+.pers-silhouettes{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+}
+.pers-sil{
+  position:absolute;inset:0;width:100%;height:100%;
+  transition:opacity 1.4s ease;
+}
+
+/* Personal hero tagline (rotating) */
+.pers-hero-tagline{
+  position:relative;height:1.6em;margin-top:.9rem;
+}
+.pht-word{
+  position:absolute;left:50%;transform:translateX(-50%);
+  font-family:var(--sans);font-size:clamp(.62rem,1.2vw,.78rem);
+  letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(255,255,255,.32);
+  transition:opacity 1.2s ease;
+  white-space:nowrap;
+}
+
+/* Section isolation — personal hero visibility */
+body.mode-pro #top-pers{ display:none !important }
+body.mode-pro #pers-stats{ display:none !important }
+body.mode-pers .hero:not(.hero-pers){ display:none !important }
+body.mode-pers .stats-strip{ display:none !important }
+/* Professional mode: hide personal stat block */
+body.mode-pro #pers-stats{ display:none !important }
+
 /* ── Mode: Professional ── hide personal sections */
 body.mode-pro #library,
 body.mode-pro #pens,
+body.mode-pro #now-section,
+body.mode-pro #sikkim-timeline,
 body.mode-pro #blog,
 body.mode-pro .personal-zone-band{
   display:none !important;
 }
 
 /* ── Mode: Personal ── hide professional sections */
-body.mode-pers .stats-strip,
 body.mode-pers #about,
 body.mode-pers #career,
 body.mode-pers #map,
@@ -1012,14 +1105,259 @@ body.mode-pro .personal-zone-band{
    Professional: forest-green tones become the accent
    Personal: ink hue remains the accent
    This is set by JS on section enter */
-body.mode-pro{
-  --pro-accent-active: 1;  /* flag */
-}
-body.mode-pers{
-  --pro-accent-active: 0;
+body.mode-pro{--pro-accent-active: 1;}
+body.mode-pers{--pro-accent-active: 0;}
+
+/* ═══════════════════════════════════════════════════════════
+   NEW FEATURES CSS
+═══════════════════════════════════════════════════════════ */
+
+/* ── 1. Search overlay (Ctrl+K) ── */
+#search-overlay{position:fixed;inset:0;z-index:600;background:rgba(20,16,12,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:flex-start;justify-content:center;padding:12vh 1.5rem 2rem;opacity:0;pointer-events:none;transition:opacity .22s}
+#search-overlay.open{opacity:1;pointer-events:all}
+.search-box{background:var(--white);border-radius:var(--rl);width:100%;max-width:560px;box-shadow:0 24px 72px rgba(0,0,0,.28);overflow:hidden}
+.search-input-wrap{display:flex;align-items:center;gap:.75rem;padding:1rem 1.2rem;border-bottom:1px solid var(--g3)}
+.search-icon svg{width:18px;height:18px;fill:none;stroke:var(--t-muted);stroke-width:2}
+#searchInput{flex:1;border:none;outline:none;font-size:1rem;font-family:var(--sans);color:var(--t-head);background:transparent}
+#searchInput::placeholder{color:var(--g4)}
+.search-results{max-height:420px;overflow-y:auto;padding:.5rem}
+.search-result{display:block;padding:.7rem 1rem;border-radius:var(--r);cursor:pointer;transition:background .12s;text-decoration:none}
+.search-result:hover,.search-result.sel{background:var(--g1)}
+.sr-zone{font-size:.54rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t-muted);margin-bottom:.18rem}
+.sr-title{font-size:.9rem;color:var(--t-head);line-height:1.3;margin-bottom:.12rem}
+.sr-excerpt{font-size:.74rem;color:var(--t-muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sr-mark{background:var(--ink-pale);color:var(--ink);border-radius:2px;padding:0 2px;font-weight:600}
+.search-empty{padding:2rem;text-align:center;font-size:.85rem;color:var(--t-muted);font-style:italic}
+.search-footer{border-top:1px solid var(--g2);padding:.5rem 1rem;font-size:.62rem;color:var(--t-muted);display:flex;gap:1rem}
+.search-footer kbd{background:var(--g2);border-radius:3px;padding:.1rem .35rem;font-family:inherit}
+.n-search{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.45);cursor:pointer;transition:all .18s;background:transparent;flex-shrink:0}
+.site-nav.stuck .n-search{border-color:var(--g3);color:var(--t-muted)}
+.n-search:hover{border-color:rgba(255,255,255,.55);color:#fff}
+.site-nav.stuck .n-search:hover{border-color:var(--pro-lt);color:var(--pro-lt)}
+
+/* ── 2. Now / status page ── */
+#now-section{background:var(--g1)}
+#now-section .h1 em{color:var(--ink)}
+.now-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:2rem}
+.now-card{background:var(--white);border:1px solid var(--g3);border-radius:var(--rl);padding:1.4rem;transition:transform .2s,box-shadow .2s}
+.now-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.now-card-hd{font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem}
+.now-card-hd svg{width:12px;height:12px;flex-shrink:0}
+.now-card-body{font-size:.9rem;color:var(--t-body);line-height:1.72}
+.now-card-body strong{color:var(--t-head);font-weight:600}
+.now-card-sub{font-size:.74rem;color:var(--t-muted);margin-top:.4rem;line-height:1.55}
+.now-card.border-ink{border-top:2px solid var(--ink)}
+.now-reading-inner{display:flex;gap:.85rem;align-items:flex-start}
+.now-reading-cover{width:48px;height:64px;border-radius:4px;object-fit:cover;background:var(--g2);flex-shrink:0;border:1px solid var(--g3)}
+.now-dot-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:.3rem;animation:nowPulse 2s ease-in-out infinite;vertical-align:middle}
+
+/* ── 3. Sikkim history timeline ── */
+#sikkim-timeline{background:var(--white)}
+#sikkim-timeline .h1 em{color:var(--ink)}
+.stl{position:relative;margin-top:2.5rem;padding-left:2.5rem;border-left:1px solid var(--g3)}
+.stl-item{position:relative;margin-bottom:2rem}
+.stl-item::before{content:'';position:absolute;left:-2.5rem;top:.32rem;width:10px;height:10px;border-radius:50%;background:var(--white);border:2px solid var(--g4);transform:translateX(-.5px);transition:all .2s}
+.stl-item:hover::before{border-color:var(--ink);background:var(--ink)}
+.stl-yr{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:.2rem}
+.stl-title{font-family:var(--serif);font-size:1.05rem;color:var(--t-head);margin-bottom:.25rem;line-height:1.25}
+.stl-body{font-size:.88rem;color:var(--t-body);line-height:1.72}
+.stl-tag{display:inline-flex;font-size:.54rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ink-pale);color:var(--ink-mid);border:1px solid hsl(var(--ih),30%,90%);padding:.14rem .45rem;border-radius:3px;margin-top:.35rem}
+.stl-statehood{background:linear-gradient(135deg,rgba(184,134,11,.04) 0%,transparent 60%);border-left:2px solid rgba(184,134,11,.3);padding-left:1rem;margin-left:-.5px}
+.stl-tag-gold{background:rgba(184,134,11,.1)!important;color:#8b6914!important;border-color:rgba(184,134,11,.25)!important}
+
+/* ── 4. Print CV ── */
+.print-cv-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.05rem;border:1px solid var(--pro-mid);border-radius:var(--r);font-size:.73rem;font-weight:500;color:var(--pro-lt);cursor:pointer;transition:all .2s;background:transparent;margin-top:1.2rem}
+.print-cv-btn:hover{background:var(--pro-pale);border-color:var(--pro-lt)}
+.print-cv-btn svg{width:14px;height:14px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2}
+@media print{
+  #gate,#search-overlay,.site-nav,.up-btn,#progRing,#prog,.ink-float-panel,#inkGrid,.ink-lab,
+  #blog,#pens,#library,#now-section,#sikkim-timeline,.personal-zone-band,
+  .print-cv-btn,.share-btn,.foot-admin,.foot-security,.foot-right,.gal-grid,#map,.stats-strip,
+  .gs-cta,.hero-scroll,.lb-x,.lb-nav,.n-search,.ink-float-btn,.hamburger,
+  .d-tooltip{display:none!important}
+  body,html{background:#fff!important;font-size:11pt;color:#1c1814}
+  .hero{min-height:0!important;padding:.8cm 1cm;background:none!important;border-bottom:2pt solid #2a3d2e;margin-bottom:.5cm}
+  .hero-name{font-size:30pt!important;color:#1c1814!important;text-shadow:none!important;font-family:Georgia,serif!important}
+  .hero-grain,.hero-vignette,.hero-art{display:none!important}
+  section{break-inside:avoid;padding:.8cm 1cm!important;max-width:none!important}
+  .tl-item{break-inside:avoid;page-break-inside:avoid}
+  .tl-dot-col{display:none!important}
+  .tl-item{grid-template-columns:120px 1fr!important}
+  .a-photo{display:none!important}
+  .a-body{grid-column:1/-1}
+  .edu-g{grid-template-columns:1fr 1fr!important}
+  footer{display:block!important;border-top:1pt solid #d8d3cb;padding:.4cm 1cm;font-size:8pt;color:#7a746c}
+  .foot-mid,.foot-dev{display:block}
+  a[href^="http"]::after{content:" ("attr(href)")";font-size:7pt;color:#7a746c;word-break:break-all}
+  a[href^="mailto"]::after,a[href^="#"]::after{content:none}
+  .sec-in{max-width:none!important}
 }
 
+/* ── 5. QR code ── */
+.qr-wrap{margin-top:2rem;text-align:center}
+#qrImg{width:120px;height:120px;border-radius:var(--r);border:1px solid var(--g3);display:block;margin:0 auto .55rem;background:var(--g2)}
+.qr-lbl{font-size:.64rem;color:var(--t-muted);font-style:italic}
 
+/* ── 6. Weather widget ── */
+.weather-wrap{margin-top:2rem}
+.weather-widget{display:inline-flex;align-items:center;gap:.75rem;background:var(--white);border:1px solid var(--g3);border-radius:var(--rl);padding:.8rem 1.2rem;transition:all .2s;cursor:default}
+.weather-widget:hover{border-color:var(--g4);box-shadow:var(--shadow)}
+.weather-icon{font-size:1.8rem;line-height:1;flex-shrink:0}
+.weather-info{display:flex;flex-direction:column;gap:.1rem}
+.weather-temp{font-family:var(--serif);font-size:1.25rem;color:var(--t-head);line-height:1}
+.weather-desc{font-size:.74rem;color:var(--t-body);text-transform:capitalize}
+.weather-loc{font-size:.62rem;color:var(--t-muted);display:flex;align-items:center;gap:.2rem;margin-top:.1rem}
+.weather-loading{font-size:.78rem;color:var(--t-muted);font-style:italic}
+
+/* ── 7. District tooltip (map) ── */
+.d-tooltip{position:fixed;z-index:350;background:var(--white);border:1px solid var(--g3);border-radius:var(--r);padding:.65rem .9rem;box-shadow:var(--shadow-md);pointer-events:none;opacity:0;transition:opacity .15s;min-width:175px;max-width:230px}
+.d-tooltip.vis{opacity:1}
+.d-tt-name{font-family:var(--serif);font-size:.9rem;color:var(--t-head);margin-bottom:.18rem;font-weight:500}
+.d-tt-body{font-size:.72rem;color:var(--t-body);line-height:1.55}
+.d-tt-tag{display:inline-block;font-size:.54rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.15);color:#fff;padding:.14rem .45rem;border-radius:3px;margin-top:.3rem;background:var(--pro-pale);color:var(--pro-lt)}
+
+/* ── 8. Responsive additions ── */
+@media(max-width:900px){.now-grid{grid-template-columns:1fr}.qr-wrap{display:none}}
+@media(max-width:600px){.stl{padding-left:1.5rem}}
+
+/* ── UX improvements ── */
+/* Smooth page load fade-in */
+@keyframes pageFadeIn{from{opacity:0}to{opacity:1}}
+body:not(.gate-active){animation:pageFadeIn .4s ease both}
+
+/* YouTube lite embed hover */
+.yt-lite-wrap:hover img{opacity:1!important}
+.yt-lite-wrap:hover > div > div{transform:scale(1.08)}
+.yt-lite-wrap{transition:box-shadow .25s}
+.yt-lite-wrap:hover{box-shadow:0 8px 40px rgba(0,0,0,.45)!important}
+
+/* Compact video grid */
+.yt-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:580px}
+.yt-card{
+  display:flex;flex-direction:column;gap:0;
+  border:1px solid var(--g3);border-radius:var(--r);overflow:hidden;
+  text-decoration:none;transition:transform .22s,box-shadow .22s;background:var(--white);
+}
+.yt-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.yt-thumb{position:relative;padding-bottom:56.25%;overflow:hidden;background:#0f0f0f}
+.yt-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .25s}
+.yt-card:hover .yt-thumb img{opacity:1}
+.yt-play{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
+}
+.yt-play > svg{
+  background:rgba(220,30,30,.88);border-radius:50%;padding:8px;width:38px;height:38px;
+  transition:transform .2s;box-sizing:content-box;
+}
+.yt-card:hover .yt-play > svg{transform:scale(1.12)}
+.yt-meta{padding:.65rem .85rem .75rem}
+.yt-title{font-size:.78rem;font-weight:500;color:var(--t-head);line-height:1.3;margin-bottom:.2rem}
+.yt-sub{font-size:.62rem;color:var(--t-muted);letter-spacing:.04em}
+@media(max-width:600px){.yt-grid{grid-template-columns:1fr}}
+
+/* Focus rings — accessible, branded */
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+
+/* Gallery item smoother hover */
+.gi{transition:transform .3s ease,box-shadow .3s ease}
+.gi:hover{transform:scale(1.01);box-shadow:0 12px 36px rgba(0,0,0,.18)}
+
+/* Pen card smoother tilt reset */
+.pcard,.edu-card{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+
+/* Now cards — subtle lift */
+.now-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+
+/* Stl items — dot colour transition */
+.stl-item::before{transition:border-color .25s,background .25s}
+
+/* Search results — keyboard selection highlight */
+.search-result.sel{background:var(--g1);outline:none}
+
+/* Drawer links — smoother transition */
+.d-link{transition:color .18s,padding-left .2s,background .18s}
+.d-link:hover{background:var(--g1);padding-left:.65rem}
+
+/* Chip/tag hover */
+.tag{transition:all .2s cubic-bezier(.22,1,.36,1)}
+.chip{transition:all .2s}
+
+/* Footer admin link */
+.foot-admin{transition:color .2s,opacity .2s}
+
+/* ── Ink panel hero — dramatic full-bleed pen section backdrop ── */
+.ink-panel-hero{
+  position:relative;
+  width:100%;
+  min-height:500px;
+  background:linear-gradient(160deg,#0e0b08 0%,#1a130c 40%,#120f0a 70%,#0a0806 100%);
+  overflow:hidden;
+  display:flex;align-items:center;
+}
+.ink-scene-svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;
+}
+.ink-panel-content{
+  position:relative;z-index:2;
+  max-width:var(--max);width:100%;
+  margin:0 auto;
+  padding:4.5rem 3rem;
+}
+.ink-panel-hero .ci{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--r);
+  padding:1.6rem;
+}
+.ink-panel-hero .ci-lbl{color:rgba(255,255,255,.38)}
+.ink-panel-hero .ci-pen{color:rgba(255,255,255,.88)}
+.ink-panel-hero .ci-ink-nm{color:var(--ink-lt)}
+.ink-panel-hero .ci-note{color:rgba(255,255,255,.42)}
+.ink-panel-hero .ci-sw{border-radius:3px;width:28px;height:10px;margin-bottom:.6rem}
+@media(max-width:700px){
+  .ink-panel-hero{min-height:auto}
+  .ink-panel-content{padding:3rem 1.5rem}
+}
+
+/* ── Pen illustration (legacy, kept for compatibility) ── */
+.pen-illustration{grid-column:1/-1;margin-bottom:1.5rem}
+.ink-composition{display:none}
+.ink-caption{display:none}
+.ci-live-dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#7c2040;margin-right:.45rem;vertical-align:middle;
+  animation:nowPulse 2.4s ease-in-out infinite;
+  box-shadow:0 0 0 2px rgba(124,32,64,.15);
+}
+.ci-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;
+  margin-top:1rem;
+}
+.ci-photos{
+  display:grid;grid-template-columns:1fr 1fr;gap:.65rem;
+  align-content:start;
+}
+.ci-photo-frame{display:flex;flex-direction:column;gap:.3rem}
+.ci-photo-frame img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;
+  border-radius:var(--r);border:1px solid var(--g3);
+  transition:transform .3s ease,filter .3s ease;
+  filter:sepia(12%);
+}
+.ci-photo-frame:hover img{transform:scale(1.03);filter:sepia(0%)}
+.ci-photo-lbl{
+  font-size:.58rem;font-family:var(--sans);font-style:italic;
+  color:var(--t-muted);letter-spacing:.04em;
+}
+.ci-note{
+  font-size:.82rem;color:var(--t-body);line-height:1.72;
+  margin-top:.75rem;text-align:justify;hyphens:auto;
+}
+@media(max-width:700px){
+  .ci-inner{grid-template-columns:1fr}
+  .ci-photos{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body class="gate-active">
@@ -1136,6 +1474,26 @@ body.mode-pers{
 <svg class="prog-ring" id="progRing" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" id="progCircle"/></svg>
 <button class="up-btn" id="upBtn" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 
+<!-- ── Search Overlay ── -->
+<div id="search-overlay" role="dialog" aria-label="Search" aria-modal="true">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+      <input id="searchInput" type="text" placeholder="Search sections, press entries, content…" autocomplete="off" spellcheck="false"/>
+      <kbd class="search-kbd">Esc</kbd>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-footer">
+      <span><kbd>↑↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>Esc</kbd> close</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── District tooltip ── -->
+<div class="d-tooltip" id="districtTooltip"></div>
+
 <!-- ── Lightbox ── -->
 <div id="lb">
   <button class="lb-x" id="lb-x">✕</button>
@@ -1159,6 +1517,8 @@ body.mode-pers{
   <div class="d-sep personal" id="dSepPers">Personal</div>
   <a class="d-link personal pers-drawer-link" href="#library">Library</a>
   <a class="d-link personal pers-drawer-link" href="#pens">Fountain Pens</a>
+  <a class="d-link personal pers-drawer-link" href="#now-section">Now</a>
+  <a class="d-link personal pers-drawer-link" href="#sikkim-timeline">Sikkim History</a>
   <a class="d-link personal pers-drawer-link" href="#blog">Writing</a>
   <a class="d-link" href="#contact">Contact</a>
   <!-- Switch button in drawer -->
@@ -1184,13 +1544,18 @@ body.mode-pers{
     <li class="pro-nav-item"><a href="#press"     class="pro-link">Press</a></li>
     <li class="pro-nav-item"><a href="#education" class="pro-link">Education</a></li>
     <li class="n-divider" aria-hidden="true" id="nDivider"></li>
-    <li class="pers-nav-item"><a href="#library" class="pers-link">Library</a></li>
-    <li class="pers-nav-item"><a href="#pens"    class="pers-link">Pens</a></li>
-    <li class="pers-nav-item"><a href="#blog"    class="pers-link">Writing</a></li>
+    <li class="pers-nav-item"><a href="#library"        class="pers-link">Library</a></li>
+    <li class="pers-nav-item"><a href="#pens"           class="pers-link">Pens</a></li>
+    <li class="pers-nav-item"><a href="#now-section"    class="pers-link">Now</a></li>
+    <li class="pers-nav-item"><a href="#sikkim-timeline" class="pers-link">Sikkim</a></li>
+    <li class="pers-nav-item"><a href="#blog"           class="pers-link">Writing</a></li>
   </ul>
 
-  <!-- Right controls — minimal: Switch | Ink | Dark | Menu -->
+  <!-- Right controls — Search | Switch | Gate | Ink | Dark | Menu -->
   <div class="n-acts">
+    <button class="n-search" id="nSearchBtn" title="Search (Ctrl+K)" aria-label="Search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="7"/><line x1="21" y1="21" x2="15.8" y2="15.8"/></svg>
+    </button>
     <!-- Switch section — icon+label only when stuck, icon only when over hero -->
     <button class="n-switch" id="nSwitch" title="Switch section">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
@@ -1260,12 +1625,163 @@ body.mode-pers{
 </section>
 
 <!-- ── Stats ── -->
-<section class="stats-strip">
-  <div class="stats-in">
+<section class="stats-strip" id="statsStrip">
+  <!-- Mountain silhouette art (same as hero) -->
+  <svg aria-hidden="true" style="position:absolute;bottom:0;left:0;width:100%;height:100%;pointer-events:none;opacity:.18" viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 160 L0 110 L60 98 L140 105 L230 88 L325 95 L420 78 L515 84 L610 68 L705 75 L800 58 L895 66 L990 52 L1085 60 L1180 46 L1275 54 L1370 40 L1440 48 L1440 160Z" fill="rgba(255,255,255,.07)"/>
+    <path d="M0 160 L0 128 L80 120 L180 126 L280 112 L380 118 L480 104 L580 110 L680 96 L780 102 L880 88 L980 94 L1080 80 L1180 86 L1280 74 L1380 80 L1440 76 L1440 160Z" fill="rgba(255,255,255,.05)"/>
+    <path d="M0 160 L0 145 L120 138 L250 142 L400 134 L550 140 L700 132 L850 138 L1000 130 L1150 136 L1300 128 L1440 134 L1440 160Z" fill="rgba(255,255,255,.04)"/>
+  </svg>
+  <div class="stats-in" style="position:relative;z-index:1">
     <div class="si rv"><div class="si-n">2017</div><div class="si-l">Year of joining the Sikkim Civil Services</div></div>
-    <div class="si rv d1"><div class="si-n">~1,200+</div><div class="si-l">Sikkimese citizens assisted during COVID-19 repatriation</div></div>
+    <div class="si rv d1"><div class="si-n">5,100+</div><div class="si-l">Sikkimese citizens assisted during COVID-19 repatriation</div></div>
     <div class="si rv d2"><div class="si-n">07</div><div class="si-l">Soreng-Chakung Constituency — Returning Officer, GE 2024</div></div>
     <div class="si rv d3"><div class="si-n">8+</div><div class="si-l">Years across district and secretariat administration</div></div>
+  </div>
+</section>
+
+<!-- ── Personal Hero — full Sunny Kharel landing with rotating personal silhouettes ── -->
+<section id="top-pers" class="hero hero-pers">
+  <div class="hero-grain"></div>
+
+  <!-- Rotating personal silhouette layer — fountain pen, book, inkpot, thought, mountain -->
+  <div class="pers-silhouettes" id="persSilhouettes" aria-hidden="true">
+    <!-- Each panel fades in/out via JS; only one visible at a time -->
+
+    <!-- Panel 0: Fountain pen silhouette -->
+    <svg class="pers-sil" id="psil-0" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <!-- Long diagonal pen barrel -->
+      <g transform="translate(680,80) rotate(32)">
+        <rect x="-12" y="0" width="24" height="320" rx="10" fill="rgba(255,255,255,.04)"/>
+        <rect x="-12" y="0" width="24" height="320" rx="10" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.2"/>
+        <rect x="-8" y="2" width="8" height="310" rx="4" fill="rgba(255,255,255,.025)"/>
+        <rect x="-13" y="310" width="26" height="30" rx="4" fill="rgba(255,255,255,.06)"/>
+        <polygon points="-10,340 10,340 1,390" fill="rgba(255,255,255,.08)"/>
+        <line x1="1" y1="355" x2="1" y2="390" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+        <rect x="-6" y="308" width="12" height="2" fill="rgba(255,255,255,.12)"/>
+        <rect x="-14" y="-10" width="28" height="14" rx="5" fill="rgba(255,255,255,.06)"/>
+      </g>
+      <!-- Ink drop at nib -->
+      <ellipse cx="862" cy="500" rx="5" ry="7" fill="rgba(255,255,255,.09)"/>
+      <!-- Subtle ink flowing -->
+      <path d="M862 506 Q858 530 850 560 Q840 595 845 630" stroke="rgba(255,255,255,.05)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Panel 1: Open book silhouette -->
+    <svg class="pers-sil" id="psil-1" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" style="opacity:0">
+      <g transform="translate(720,300)">
+        <!-- Left page -->
+        <path d="M-220,-160 Q-180,-180 -10,-165 L-10,200 Q-180,215 -220,195 Z" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+        <!-- Right page -->
+        <path d="M10,-165 Q180,-180 220,-160 L220,195 Q180,215 10,200 Z" fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <!-- Spine -->
+        <rect x="-10" y="-168" width="20" height="370" rx="2" fill="rgba(255,255,255,.06)"/>
+        <!-- Text lines left page -->
+        <line x1="-190" y1="-80" x2="-30" y2="-78" stroke="rgba(255,255,255,.05)" stroke-width="1.2"/>
+        <line x1="-190" y1="-55" x2="-30" y2="-54" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="-190" y1="-30" x2="-30" y2="-30" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="-190" y1="-5"  x2="-30" y2="-5"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="-190" y1="20"  x2="-80" y2="20"  stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+        <line x1="-190" y1="45"  x2="-30" y2="45"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="-190" y1="70"  x2="-30" y2="70"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="-190" y1="95"  x2="-120" y2="95" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+        <!-- Text lines right page -->
+        <line x1="30" y1="-80" x2="190" y2="-78" stroke="rgba(255,255,255,.05)" stroke-width="1.2"/>
+        <line x1="30" y1="-55" x2="190" y2="-54" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="30" y1="-30" x2="190" y2="-30" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="30" y1="-5"  x2="190" y2="-5"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="30" y1="20"  x2="150" y2="20"  stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+        <line x1="30" y1="45"  x2="190" y2="45"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="30" y1="70"  x2="190" y2="70"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="30" y1="95"  x2="130" y2="95"  stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+        <!-- Page curl at bottom right -->
+        <path d="M155,195 Q195,175 220,195 Q210,220 190,215 Q170,210 155,195Z" fill="rgba(255,255,255,.05)"/>
+      </g>
+    </svg>
+
+    <!-- Panel 2: Ink bottle silhouette (tilted, pouring) -->
+    <svg class="pers-sil" id="psil-2" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" style="opacity:0">
+      <g transform="translate(750,350) rotate(-38)">
+        <!-- Bottle body -->
+        <rect x="-55" y="-100" width="110" height="120" rx="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.07)" stroke-width="1.2"/>
+        <!-- Label -->
+        <rect x="-40" y="-80" width="80" height="55" rx="4" fill="rgba(255,255,255,.04)"/>
+        <line x1="-32" y1="-62" x2="32" y2="-62" stroke="rgba(255,255,255,.07)" stroke-width="1.2"/>
+        <line x1="-32" y1="-46" x2="32" y2="-46" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <line x1="-32" y1="-30" x2="18" y2="-30" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <!-- Ink level -->
+        <rect x="-54" y="5" width="108" height="12" rx="0" fill="rgba(255,255,255,.07)"/>
+        <!-- Neck -->
+        <rect x="-22" y="-125" width="44" height="30" rx="4" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+        <!-- Cap -->
+        <rect x="-26" y="-140" width="52" height="18" rx="6" fill="rgba(255,255,255,.07)"/>
+        <!-- Ink stream pouring out -->
+        <path d="M0,-125 Q-5,-95 -15,-60 Q-28,-20 -40,30 Q-55,85 -60,140" stroke="rgba(255,255,255,.07)" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- Ink pool spreading -->
+      <ellipse cx="680" cy="660" rx="120" ry="18" fill="rgba(255,255,255,.04)"/>
+      <!-- Wisps -->
+      <path d="M560,660 Q520,652 480,658 Q440,664 400,658" stroke="rgba(255,255,255,.04)" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M580,668 Q540,676 500,672 Q460,668 420,674" stroke="rgba(255,255,255,.03)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Panel 3: Mountain + thought / contemplation silhouette -->
+    <svg class="pers-sil" id="psil-3" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" style="opacity:0">
+      <!-- Mountain ridges -->
+      <path d="M0 900 L0 580 L80 540 L180 560 L280 480 L380 510 L480 420 L560 450 L660 360 L720 320 L780 360 L880 430 L980 390 L1080 440 L1180 400 L1280 450 L1380 420 L1440 440 L1440 900 Z" fill="rgba(255,255,255,.04)"/>
+      <path d="M0 900 L0 640 L120 610 L240 630 L360 580 L480 600 L600 550 L720 530 L840 555 L960 530 L1080 555 L1200 530 L1320 548 L1440 535 L1440 900 Z" fill="rgba(255,255,255,.03)"/>
+      <!-- Prayer flags strung across -->
+      <polyline points="200,500 280,488 360,496 440,484 520,492 600,480" stroke="rgba(255,255,255,.06)" stroke-width="1" fill="none"/>
+      <polyline points="600,480 680,472 760,480 840,468 920,476 1000,465" stroke="rgba(255,255,255,.05)" stroke-width="1" fill="none"/>
+      <!-- Flag triangles on string -->
+      <polygon points="280,488 294,488 287,502" fill="rgba(255,255,255,.06)"/>
+      <polygon points="360,496 374,496 367,510" fill="rgba(255,255,255,.05)"/>
+      <polygon points="440,484 454,484 447,498" fill="rgba(255,255,255,.06)"/>
+      <polygon points="520,492 534,492 527,506" fill="rgba(255,255,255,.05)"/>
+      <polygon points="680,472 694,472 687,486" fill="rgba(255,255,255,.06)"/>
+      <polygon points="760,480 774,480 767,494" fill="rgba(255,255,255,.05)"/>
+      <polygon points="840,468 854,468 847,482" fill="rgba(255,255,255,.06)"/>
+      <polygon points="920,476 934,476 927,490" fill="rgba(255,255,255,.05)"/>
+      <!-- Thought bubble / contemplation circles -->
+      <circle cx="300" cy="280" r="80" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1.2"/>
+      <circle cx="300" cy="280" r="55" fill="none" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+      <circle cx="300" cy="280" r="30" fill="rgba(255,255,255,.025)"/>
+      <circle cx="258" cy="348" r="12" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="1"/>
+      <circle cx="240" cy="376" r="6" fill="rgba(255,255,255,.04)"/>
+    </svg>
+  </div>
+
+  <!-- Himalayan ridgeline always present underneath -->
+  <svg class="hero-art" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <defs>
+      <linearGradient id="ridgeFade2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="rgba(255,255,255,.06)"/>
+        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 700 L80 660 L180 672 L290 622 L400 638 L510 585 L620 602 L730 552 L840 570 L950 518 L1060 536 L1170 488 L1280 506 L1440 470 L1440 900 L0 900 Z" fill="url(#ridgeFade2)"/>
+    <polyline points="0,700 80,660 180,672 290,622 400,638 510,585 620,602 730,552 840,570 950,518 1060,536 1170,488 1280,506 1440,470" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+    <!-- Prayer flags -->
+    <line x1="280" y1="580" x2="560" y2="558" stroke="rgba(180,130,70,.07)" stroke-width=".9" stroke-dasharray="5,12"/>
+    <line x1="570" y1="554" x2="840" y2="536" stroke="rgba(180,130,70,.05)" stroke-width=".9" stroke-dasharray="5,12"/>
+    <!-- OM -->
+    <text x="1380" y="870" font-size="52" fill="rgba(255,255,255,.03)" font-family="serif">ॐ</text>
+  </svg>
+
+  <div class="hero-vignette"></div>
+  <div class="hero-body">
+    <div class="hero-name" style="text-shadow:0 2px 36px rgba(180,120,60,.28),0 4px 72px rgba(180,120,60,.12)">Sunny Kharel</div>
+    <!-- Rotating tagline that matches each silhouette -->
+    <div class="pers-hero-tagline" id="persHeroTagline">
+      <span class="pht-word" id="pht-0">· fountain pens ·</span>
+      <span class="pht-word" id="pht-1" style="opacity:0">· books &amp; reading ·</span>
+      <span class="pht-word" id="pht-2" style="opacity:0">· ink &amp; craft ·</span>
+      <span class="pht-word" id="pht-3" style="opacity:0">· thought &amp; Sikkim ·</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    <span>Scroll</span>
   </div>
 </section>
 
@@ -1276,7 +1792,7 @@ body.mode-pers{
 <!-- ── About ── -->
 <section class="sec" id="about">
   <div class="sec-in">
-    <div class="sec-tag pro rv">01 — Profile</div>
+    <div class="sec-tag pro rv">Profile</div>
     <div class="about-g">
       <div class="a-photo rv">
         <div class="a-frame">
@@ -1295,7 +1811,7 @@ body.mode-pers{
           <p>"As I close an eventful chapter of my life just to turn the page, I will miss Bengaluroo the most — the city that gave me almost everything."</p>
           <cite>— Sunny Kharel, 2014</cite>
         </div>
-        <p class="body">He brings a front-end engineer's analytical precision to public administration. During the COVID-19 crisis he was part of the core State Coordination team — repatriating over 1,200 Sikkimese stranded outside the state. He is a member of the State Coordination Committee for Population Census 2027.</p>
+        <p class="body">He brings a front-end engineer's analytical precision to public administration. During the COVID-19 crisis he was part of the core State Coordination team — repatriating over 5,100 Sikkimese stranded outside the state. He is currently undergoing training at the Lal Bahadur Shastri National Academy of Administration (LBSNAA), Mussoorie, as a Master Trainer in the AI Champion Programme for Digital Transformation.</p>
         <div class="tags">
           <span class="tag">SCS Officer · 2017</span>
           <span class="tag">Deputy Secretary, Home Department</span>
@@ -1303,7 +1819,7 @@ body.mode-pers{
           <span class="tag">Front-End Developer · Oracle</span>
           <span class="tag">M S Ramaiah Institute of Technology</span>
           <span class="tag">Holy Cross School, Gangtok</span>
-          <span class="tag">Census 2027 Committee</span>
+          <span class="tag">LBSNAA Master Trainer · AI Champion</span>
         </div>
       </div>
     </div>
@@ -1315,7 +1831,7 @@ body.mode-pers{
 <!-- ── Service Record ── -->
 <section class="sec" id="career">
   <div class="sec-in">
-    <div class="sec-tag pro rv">02 — Service Record</div>
+    <div class="sec-tag pro rv">Service Record</div>
     <h2 class="h1 rv">A record of <em>public service.</em></h2>
     <div class="tl rv d1">
 
@@ -1327,8 +1843,8 @@ body.mode-pers{
         <div class="tl-dot-col"><div class="tl-dot"></div></div>
         <div class="tl-right">
           <div class="tl-role">Deputy Secretary &amp; Staff Officer to the Chief Secretary</div>
-          <div class="tl-body">Apex administrative posting at the Chief Secretary's office. Coordination of cross-departmental matters, policy support, and administrative correspondence. Member, State Coordination Committee for Population Census 2027.</div>
-          <div class="chips"><span class="chip">Home Department</span><span class="chip">Census 2027</span><span class="chip">Current posting</span></div>
+          <div class="tl-body">Apex administrative posting at the Chief Secretary's office. Coordination of cross-departmental matters, policy support, and administrative correspondence. Currently undergoing training at LBSNAA, Mussoorie, as a Master Trainer in the AI Champion Programme for Digital Transformation.</div>
+          <div class="chips"><span class="chip">Home Department</span><span class="chip">LBSNAA · AI Champion</span><span class="chip">Current posting</span></div>
         </div>
       </div>
 
@@ -1353,7 +1869,7 @@ body.mode-pers{
         <div class="tl-dot-col"><div class="tl-dot"></div></div>
         <div class="tl-right">
           <div class="tl-role">Private Secretary to Minister</div>
-          <div class="tl-body">Ministerial support and secretariat administration for the Buildings, Housing &amp; Transport Department. During the COVID-19 pandemic served in the State Coordination team — coordinating repatriation of over 1,200 Sikkimese stranded outside the state during the national lockdown.</div>
+          <div class="tl-body">Ministerial support and secretariat administration for the Buildings, Housing &amp; Transport Department. During the COVID-19 pandemic served in the State Coordination team — coordinating repatriation of over 5,100 Sikkimese stranded outside the state during the national lockdown.</div>
           <div class="chips"><span class="chip">COVID-19 Coordination</span><span class="chip">Crisis Management</span><span class="chip">Private Secretary</span></div>
         </div>
       </div>
@@ -1392,29 +1908,123 @@ body.mode-pers{
   <div style="max-width:var(--max);margin:0 auto;padding:5.5rem 0 0">
     <div class="sec-tag rv" style="color:rgba(200,240,210,.55)">Postings across Sikkim</div>
     <h2 class="h1 rv" style="color:#fff;margin-bottom:.5rem">Placed across the <em style="color:rgba(200,235,210,.75)">six districts</em></h2>
-    <p class="body rv" style="color:rgba(255,255,255,.42);margin-bottom:0">Click a district or card to explore.</p>
+    <p class="body rv" style="color:rgba(255,255,255,.42);margin-bottom:1.5rem">Hover around the districts to explore.</p>
   </div>
   <div class="map-g" style="padding-bottom:5.5rem">
     <div class="map-sticky">
-      <svg class="map-svg" viewBox="0 0 260 420" xmlns="http://www.w3.org/2000/svg" id="sikkimSVG">
-        <defs><filter id="glow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-        <path id="dm-mangan" class="d-path" data-d="mangan" fill="rgba(50,90,65,.38)" d="M118 12 L124 10 L132 13 L140 19 L148 27 L156 38 L162 52 L166 68 L169 86 L170 104 L168 120 L163 134 L155 142 L144 148 L134 150 L124 148 L114 142 L107 132 L103 118 L102 102 L103 84 L107 67 L113 51 L118 36 Z"/>
-        <text class="d-lbl" x="136" y="82" text-anchor="middle">MANGAN</text>
-        <path id="dm-gangtok" class="d-path" data-d="gangtok" fill="rgba(42,80,56,.32)" d="M134 150 L155 142 L168 149 L180 163 L188 180 L192 198 L190 215 L184 229 L174 239 L162 244 L149 246 L138 243 L132 234 L131 150 Z"/>
-        <text class="d-lbl" x="168" y="198" text-anchor="middle">GANGTOK</text>
-        <path id="dm-pakyong" class="d-path" data-d="pakyong" fill="rgba(38,74,52,.3)" d="M132 234 L149 246 L162 244 L174 239 L183 252 L187 270 L183 288 L172 302 L157 310 L142 312 L130 307 L122 295 L120 279 L122 262 Z"/>
-        <text class="d-lbl" x="157" y="274" text-anchor="middle">PAKYONG</text>
-        <path id="dm-namchi" class="d-path" data-d="namchi" fill="rgba(33,65,46,.3)" d="M104 293 L122 295 L130 307 L142 312 L150 326 L147 344 L138 360 L125 368 L110 370 L96 362 L86 350 L82 334 L84 316 Z"/>
-        <text class="d-lbl" x="118" y="334" text-anchor="middle">NAMCHI</text>
-        <path id="dm-gyalshing" class="d-path" data-d="gyalshing" fill="rgba(42,80,56,.32)" d="M76 200 L92 190 L107 180 L120 173 L131 174 L132 234 L122 262 L120 279 L113 294 L100 296 L88 284 L78 268 L70 250 L68 228 L70 210 Z"/>
-        <text class="d-lbl" x="97" y="234" text-anchor="middle">GYALSHING</text>
-        <path id="dm-soreng" class="d-path" data-d="soreng" fill="rgba(48,96,64,.36)" d="M70 210 L68 228 L70 250 L78 268 L88 284 L100 296 L104 293 L84 316 L82 334 L76 328 L68 312 L62 292 L60 268 L62 244 L66 224 L72 206 L78 194 L92 190 Z"/>
-        <text class="d-lbl" x="75" y="262" text-anchor="middle">SORENG</text>
-        <path fill="none" stroke="rgba(120,180,150,.25)" stroke-width="1.2" stroke-linejoin="round" d="M118 12 L124 10 L132 13 L140 19 L148 27 L156 38 L162 52 L166 68 L169 86 L170 104 L168 120 L163 134 L168 149 L180 163 L188 180 L192 198 L190 215 L184 229 L183 252 L187 270 L183 288 L172 302 L157 310 L150 326 L147 344 L138 360 L125 368 L110 370 L96 362 L86 350 L82 334 L76 328 L68 312 L62 292 L60 268 L62 244 L66 224 L72 206 L78 194 L92 190 L103 118 L102 102 L103 84 L107 67 L113 51 L118 36 Z"/>
-        <circle cx="172" cy="200" r="8" fill="rgba(200,240,210,.12)" stroke="rgba(200,240,210,.7)" stroke-width="1.5"><animate attributeName="r" values="8;14;8" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;.2;.9" dur="3s" repeatCount="indefinite"/></circle>
-        <circle cx="172" cy="200" r="4" fill="rgba(200,240,210,.9)" filter="url(#glow)"/>
-        <circle cx="69" cy="260" r="6" fill="rgba(94,160,120,.18)" stroke="rgba(94,160,120,.75)" stroke-width="1.5"/>
-        <circle cx="69" cy="260" r="3" fill="rgba(94,160,120,.85)"/>
+      <!-- Accurate Sikkim map — traced from official district reference image.
+       State is wider than tall. Mangan (North) dominates the upper 55%.
+       Five districts clustered in lower 45%: Gyalshing W, Soreng SW,
+       Namchi centre-S, Gangtok E, Pakyong SE. -->
+      <svg class="map-svg" viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" id="sikkimSVG">
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="distGlow">
+            <feGaussianBlur stdDeviation="1"/>
+            <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- ── MANGAN (North) ── large, mushroom-shaped, wide at Tibet border -->
+        <!-- Wide rounded top, indented bottom where it meets the 5 lower districts -->
+        <path id="dm-mangan" class="d-path" data-d="mangan"
+          fill="rgba(50,90,65,.38)" stroke="rgba(120,190,155,.22)" stroke-width="1"
+          d="M100 12
+             C108 5  118 2  130 3  C142 4  154 5  166 10
+             C182 17 196 28 208 42 C218 54 222 68 220 82
+             C220 88 218 96 214 102
+             C222 108 228 118 226 130 C224 142 214 150 202 154
+             C196 156 188 156 182 152
+             C178 162 172 170 162 174 C152 178 140 176 132 170
+             C124 164 120 154 120 144
+             C112 148 102 150 92  148 C80  144 72  134 70  122
+             C68  112 70  100 76  92
+             C70  86  66  78  66  68  C66  52  74  36  86  24 Z"/>
+        <text class="d-lbl" x="152" y="88" text-anchor="middle" font-size="9" font-weight="600">MANGAN</text>
+        <text class="d-lbl" x="152" y="100" text-anchor="middle" font-size="6.5" opacity=".55">North Sikkim</text>
+
+        <!-- ── GANGTOK (East) ── occupies east-centre, below-right of Mangan -->
+        <path id="dm-gangtok" class="d-path" data-d="gangtok"
+          fill="rgba(42,80,56,.32)" stroke="rgba(120,190,155,.18)" stroke-width="1"
+          d="M182 152 C194 148 206 152 214 162
+             C222 172 224 186 220 198 C216 210 206 218 194 220
+             C182 222 170 216 162 206
+             C154 196 152 182 156 170 C158 162 168 154 182 152 Z"/>
+        <text class="d-lbl" x="190" y="188" text-anchor="middle" font-size="8.5" font-weight="600">GANGTOK</text>
+        <text class="d-lbl" x="190" y="199" text-anchor="middle" font-size="6" opacity=".55">East Sikkim</text>
+
+        <!-- ── PAKYONG (South-East) ── small, hook-shaped, below-right of Gangtok -->
+        <path id="dm-pakyong" class="d-path" data-d="pakyong"
+          fill="rgba(38,74,52,.30)" stroke="rgba(120,190,155,.16)" stroke-width="1"
+          d="M194 220 C206 218 218 224 226 234
+             C234 244 234 258 226 266 C218 274 206 274 196 268
+             C210 264 220 256 218 244 C216 234 206 228 196 226 Z"/>
+        <text class="d-lbl" x="216" y="248" text-anchor="middle" font-size="7.5" font-weight="600">PAKYONG</text>
+        <text class="d-lbl" x="216" y="258" text-anchor="middle" font-size="5.5" opacity=".55">South-East</text>
+
+        <!-- ── NAMCHI (South-Centre) ── compact, below Gangtok and Mangan junction -->
+        <path id="dm-namchi" class="d-path" data-d="namchi"
+          fill="rgba(33,65,46,.30)" stroke="rgba(120,190,155,.16)" stroke-width="1"
+          d="M120 196 C132 188 148 188 160 196
+             C170 202 176 214 174 226 C172 238 162 246 150 248
+             C138 250 126 244 118 234 C110 224 110 208 120 196 Z"/>
+        <text class="d-lbl" x="146" y="222" text-anchor="middle" font-size="8" font-weight="600">NAMCHI</text>
+        <text class="d-lbl" x="146" y="232" text-anchor="middle" font-size="6" opacity=".55">South Sikkim</text>
+
+        <!-- ── GYALSHING (West) ── tall, irregular, left side below Mangan -->
+        <path id="dm-gyalshing" class="d-path" data-d="gyalshing"
+          fill="rgba(42,80,56,.32)" stroke="rgba(120,190,155,.18)" stroke-width="1"
+          d="M70 122 C78 134 84 148 84 162
+             C84 174 80 186 76 196 C72 208 70 218 72 228
+             C74 238 80 246 88 252 C98 258 110 258 120 252
+             C116 244 114 232 116 220 C118 208 124 198 132 190
+             C122 186 112 178 106 166 C100 154 100 140 106 128
+             C98 128 86 126 78 120 Z"/>
+        <text class="d-lbl" x="92" y="186" text-anchor="middle" font-size="8" font-weight="600">GYALSHING</text>
+        <text class="d-lbl" x="92" y="196" text-anchor="middle" font-size="6" opacity=".55">West Sikkim</text>
+
+        <!-- ── SORENG (South-West) ── below Gyalshing, newest district, yellow in reference -->
+        <path id="dm-soreng" class="d-path" data-d="soreng"
+          fill="rgba(58,110,76,.40)" stroke="rgba(94,160,120,.3)" stroke-width="1.2"
+          d="M72 228 C70 218 70 208 72 198
+             C64 206 56 216 52 228 C48 240 50 254 58 264
+             C66 274 78 280 90 278 C102 276 112 268 118 256
+             C110 258 98 258 88 252 C80 246 74 238 72 228 Z"/>
+        <text class="d-lbl" x="72" y="248" text-anchor="middle" font-size="8" font-weight="600">SORENG</text>
+        <text class="d-lbl" x="72" y="258" text-anchor="middle" font-size="6" opacity=".55">South-West</text>
+
+        <!-- State outer border — implied by district union -->
+        <path fill="none" stroke="rgba(140,200,165,.3)" stroke-width="1.5" stroke-linejoin="round"
+          d="M100 12 C108 5 118 2 130 3 C142 4 154 5 166 10
+             C182 17 196 28 208 42 C218 54 222 68 220 82
+             C220 88 218 96 214 102 C222 108 228 118 226 130
+             C224 142 214 150 214 162 C222 172 224 186 220 198
+             C218 208 214 216 208 224 C220 228 228 238 228 250
+             C228 264 220 274 210 274 C202 274 194 268 190 260
+             C184 268 174 274 162 276 C152 278 142 276 132 272
+             C122 268 114 260 110 250 C102 256 90 262 78 260
+             C64 258 52 250 48 238 C44 226 48 212 56 202
+             C50 194 46 182 48 170 C50 156 58 144 68 134
+             C66 128 64 120 64 110 C64 96 68 82 76 70
+             C84 56 90 36 100 22 Z"/>
+
+        <!-- Kangchenjunga marker -->
+        <text x="100" y="24" font-size="8" fill="rgba(255,255,255,.35)" text-anchor="middle">△</text>
+        <text x="100" y="14" font-size="5.5" fill="rgba(255,255,255,.22)" text-anchor="middle" font-family="sans-serif" letter-spacing=".08em">KANGCHENJUNGA</text>
+
+        <!-- Gangtok pulse (current posting) -->
+        <circle cx="192" cy="188" r="9" fill="rgba(200,240,210,.1)" stroke="rgba(200,240,210,.7)" stroke-width="1.5">
+          <animate attributeName="r" values="9;16;9" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".9;.15;.9" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="192" cy="188" r="4.5" fill="rgba(200,240,210,.9)" filter="url(#glow)"/>
+
+        <!-- Soreng marker (former SDM posting) -->
+        <circle cx="68" cy="244" r="6" fill="rgba(94,160,120,.18)" stroke="rgba(94,160,120,.7)" stroke-width="1.4"/>
+        <circle cx="68" cy="244" r="3" fill="rgba(94,160,120,.85)"/>
       </svg>
       <div class="map-legend">
         <div class="ml-i"><div class="ml-d" style="background:rgba(200,240,210,.8)"></div>Gangtok — Current Posting</div>
@@ -1422,7 +2032,7 @@ body.mode-pers{
       </div>
     </div>
     <div class="map-cards" id="mapCards">
-      <div class="mc cur" data-post="g1"><div class="mc-yr">2025 – Present</div><div class="mc-title">Deputy Secretary &amp; Staff Officer</div><div class="mc-loc">Chief Secretary's Office · Gangtok, East Sikkim</div><div class="mc-desc">Apex administrative posting. Member, State Coordination Committee, Census 2027.</div></div>
+      <div class="mc cur" data-post="g1"><div class="mc-yr">2025 – Present</div><div class="mc-title">Deputy Secretary &amp; Staff Officer</div><div class="mc-loc">Chief Secretary's Office · Gangtok, East Sikkim</div><div class="mc-desc">Apex administrative posting. Training at LBSNAA, Mussoorie — AI Champion Programme, Master Trainer.</div></div>
       <div class="mc" data-post="g2"><div class="mc-yr">2019 – 2022</div><div class="mc-title">Private Secretary to Minister</div><div class="mc-loc">Buildings, Housing &amp; Transport · Gangtok</div><div class="mc-desc">Ministerial support. COVID-19 crisis coordination from the state capital.</div></div>
       <div class="mc" data-post="s1"><div class="mc-yr">2023 – 2025</div><div class="mc-title">Sub-Divisional Magistrate</div><div class="mc-loc">Soreng Sub-Division · Soreng District</div><div class="mc-desc">Returning Officer GE 2024. State Master Trainer. Soreng #1 in NITI Aayog ADP.</div></div>
       <div class="mc" data-post="g3"><div class="mc-yr">2018 – 2019</div><div class="mc-title">Under Secretary, Home</div><div class="mc-loc">Home Department · Gangtok</div><div class="mc-desc">Departmental administrative functions in the Home Department.</div></div>
@@ -1433,9 +2043,9 @@ body.mode-pers{
 <!-- ── Gallery ── -->
 <section id="gallery">
   <div class="gal-head rv">
-    <div class="sec-tag pro">03 — Photographs from Service</div>
+    <div class="sec-tag pro">Photographs from Service</div>
     <h2 class="h1" style="margin-bottom:.4rem">From the <em>field.</em></h2>
-    <p class="body" style="max-width:none;margin-bottom:0">Click to expand. Gallery managed via <a href="admin.html" style="color:var(--pro-lt);text-decoration:underline;text-underline-offset:3px" target="_blank">Content Manager</a>.</p>
+    <p class="body" style="max-width:none;margin-bottom:0">Click any photograph to expand.</p>
   </div>
   <div class="gal-grid" id="galGrid"></div>
 </section>
@@ -1445,7 +2055,7 @@ body.mode-pers{
 <!-- ── Press & Media ── -->
 <section class="sec" id="press">
   <div class="sec-in">
-    <div class="sec-tag pro rv">04 — Press &amp; Media</div>
+    <div class="sec-tag pro rv">Press &amp; Media</div>
     <h2 class="h1 rv">In the <em>public record.</em></h2>
     <p class="body rv" style="margin-bottom:2.5rem">Each entry below describes the initiative, my role, and the outcome — followed by the source link. Context before redirection.</p>
     <div class="press-grid rv d1" id="pressGrid"><!-- populated by JS --></div>
@@ -1457,7 +2067,7 @@ body.mode-pers{
 <!-- ── Education ── -->
 <section class="sec" id="education">
   <div class="sec-in">
-    <div class="sec-tag pro rv">05 — Education &amp; Qualifications</div>
+    <div class="sec-tag pro rv">Education &amp; Qualifications</div>
     <h2 class="h1 rv">Academic &amp; professional <em>foundations.</em></h2>
     <div class="edu-g">
       <div class="edu-card rv d1"><div class="edu-yr">Engineering · Bengaluru</div><div class="edu-deg">B.E. Computer Science &amp; Engineering</div><div class="edu-inst">M S Ramaiah Institute of Technology, Bengaluru</div><div class="edu-info">Affiliated to Visvesvaraya Technological University (VTU), Belagavi. Gained front-end development and enterprise software expertise at Oracle Corporation before returning to Sikkim.</div></div>
@@ -1467,6 +2077,7 @@ body.mode-pers{
     </div>
     <div class="tr-list rv">
       <div class="tr-i"><span class="tr-ico">→</span>Incident Response System (IRS) — National Institute of Disaster Management (NIDM), New Delhi</div>
+      <div class="tr-i"><span class="tr-ico">→</span>AI Champion Programme for Digital Transformation (Master Trainer) — Lal Bahadur Shastri National Academy of Administration (LBSNAA), Mussoorie · <em>Ongoing</em></div>
       <div class="tr-i"><span class="tr-ico">→</span>Foundation Training Programme — Lal Bahadur Shastri National Academy of Administration (LBSNAA), Mussoorie</div>
       <div class="tr-i"><span class="tr-ico">→</span>State Level Master Trainer (ECI) — certified for General Election 2024</div>
       <div class="tr-i"><span class="tr-ico">→</span>COVID-19 Public Awareness Webinar — Press Information Bureau, Government of India</div>
@@ -1481,10 +2092,34 @@ body.mode-pers{
   <p>Personal Space — thoughts, interests, and non-official content</p>
 </div>
 
+<!-- ── Personal counter block (Tiger PWA style, replaces pro stats strip) ── -->
+<section id="pers-stats">
+  <div class="pers-stats-grid">
+    <div class="pers-stat-card rv">
+      <div class="psc-label">Books read</div>
+      <div class="psc-value" style="color:var(--ink-lt)">120+</div>
+      <div class="psc-sub">Catalogued at<br>Tiger's Library</div>
+      <div class="psc-bar"><div class="psc-bar-fill" data-fill="1"></div></div>
+    </div>
+    <div class="pers-stat-card rv d1">
+      <div class="psc-label">Pens in collection</div>
+      <div class="psc-value" style="color:var(--ink-lt)">23+</div>
+      <div class="psc-sub">Fountain pens<br>across brands</div>
+      <div class="psc-bar"><div class="psc-bar-fill" data-fill=".75"></div></div>
+    </div>
+    <div class="pers-stat-card rv d2">
+      <div class="psc-label">Years blogging</div>
+      <div class="psc-value" style="color:var(--ink-lt)">2</div>
+      <div class="psc-sub">Under the<br>Seemal Tree · 2014–16</div>
+      <div class="psc-bar"><div class="psc-bar-fill" data-fill=".5"></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ── Tiger's Library ── -->
 <section class="sec" id="library">
   <div class="sec-in">
-    <div class="sec-tag pers rv">06 — Personal Library</div>
+    <div class="sec-tag pers rv">Personal Library</div>
     <div class="lib-g">
       <div class="lib-intro rv">
         <h2 class="h1">Tiger's <em class="pers">Library</em></h2>
@@ -1518,27 +2153,261 @@ body.mode-pers{
 <hr class="sep"/>
 
 <!-- ── Fountain Pens ── -->
-<section class="sec" id="pens">
-  <div class="sec-in">
-    <div class="sec-tag pers rv">07 — Fountain Pens</div>
-    <h2 class="h1 rv">The art of the <em class="pers">fountain pen.</em></h2>
-    <div class="pens-g">
-      <div class="rv">
-        <p class="body" style="max-width:none">There is something unhurried about writing with a fountain pen — the deliberateness of the nib against paper, the consideration required before ink flows. After years of engineering and administration, the fountain pen remains a quiet counterpoint: analogue, tactile, and irreducibly personal.</p>
-        <p class="body" style="max-width:none;margin-top:1rem;color:var(--ink-mid);font-style:italic">↓ Clicking an ink swatch changes this site's accent colour.</p>
-      </div>
-      <div class="ci rv d2">
-        <div class="ci-lbl">Currently Inked</div>
-        <div class="ci-sw" style="background:#7c2040"></div>
-        <div class="ci-pen">TWSBI Eco</div>
-        <div class="ci-ink-nm">Pilot Iroshizuku Yama-Budo</div>
-        <div class="ci-note">"Mountain grape in a clear demonstrator — the ink looks different in every light."</div>
+<section class="sec" id="pens" style="padding:0;overflow:hidden">
+
+  <!-- ═══ DRAMATIC INK PANEL — full width, dark, ink SVG behind content ═══ -->
+  <div class="ink-panel-hero">
+
+    <!-- ── The ink SVG art — positioned absolutely, covers entire panel ── -->
+    <svg class="ink-scene-svg" id="inkSceneSVG" viewBox="100 0 1100 700"
+      xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <!-- Ink spread gradient — radiates from spill point -->
+        <radialGradient id="spillGrad" cx="62%" cy="72%" r="55%">
+          <stop offset="0%"   stop-color="var(--ink)" stop-opacity=".95"/>
+          <stop offset="40%"  stop-color="var(--ink)" stop-opacity=".6"/>
+          <stop offset="75%"  stop-color="var(--ink)" stop-opacity=".18"/>
+          <stop offset="100%" stop-color="var(--ink)" stop-opacity="0"/>
+        </radialGradient>
+        <!-- Wisp gradient — long horizontal fade -->
+        <linearGradient id="wispFade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="var(--ink)" stop-opacity=".55"/>
+          <stop offset="50%"  stop-color="var(--ink)" stop-opacity=".22"/>
+          <stop offset="100%" stop-color="var(--ink)" stop-opacity="0"/>
+        </linearGradient>
+        <!-- Deep pool gradient -->
+        <radialGradient id="poolDeep" cx="50%" cy="60%" r="50%">
+          <stop offset="0%"  stop-color="var(--ink)" stop-opacity=".9"/>
+          <stop offset="100%" stop-color="var(--ink)" stop-opacity=".3"/>
+        </radialGradient>
+        <!-- Bottle glass gradient -->
+        <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="rgba(255,255,255,.18)"/>
+          <stop offset="40%"  stop-color="rgba(255,255,255,.04)"/>
+          <stop offset="100%" stop-color="rgba(255,255,255,.10)"/>
+        </linearGradient>
+        <!-- Ink surface sheen -->
+        <linearGradient id="sheenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="rgba(255,255,255,.22)"/>
+          <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+        </linearGradient>
+        <!-- Smoke turbulence filter -->
+        <filter id="smokeBlur" x="-30%" y="-30%" width="160%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency=".012 .018" numOctaves="5" seed="14" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feGaussianBlur in="d" stdDeviation="3.5"/>
+        </filter>
+        <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="inkEdge" x="-5%" y="-5%" width="110%" height="110%">
+          <feGaussianBlur stdDeviation="2.2"/>
+        </filter>
+        <clipPath id="panelClip">
+          <rect width="1200" height="700"/>
+        </clipPath>
+      </defs>
+
+      <g clip-path="url(#panelClip)">
+
+        <!-- ── 1. BACKGROUND MIST — very low opacity mood wash ── -->
+        <rect width="1200" height="700" fill="rgba(0,0,0,.12)"/>
+
+        <!-- ── 2. LARGE INK POOL — the main dramatic spill on the right ── -->
+        <!-- Deep central pool -->
+        <ellipse cx="780" cy="490" rx="190" ry="78"
+          fill="url(#poolDeep)" filter="url(#inkEdge)">
+          <animate attributeName="rx" values="190;198;190" dur="8s" repeatCount="indefinite"/>
+          <animate attributeName="ry" values="78;82;78" dur="8s" repeatCount="indefinite"/>
+        </ellipse>
+        <!-- Pool surface sheen -->
+        <ellipse cx="760" cy="474" rx="110" ry="28"
+          fill="url(#sheenGrad)" opacity=".28"/>
+        <!-- Pool edge glow -->
+        <ellipse cx="780" cy="490" rx="200" ry="84"
+          fill="none" stroke="var(--ink)" stroke-width="1.5" opacity=".3" filter="url(#softGlow)"/>
+
+        <!-- ── 3. INK SPREAD — main body radiating from spill point ── -->
+        <ellipse cx="780" cy="488" rx="320" ry="120"
+          fill="url(#spillGrad)" filter="url(#inkEdge)" opacity=".85">
+          <animate attributeName="rx" values="320;330;320" dur="11s" repeatCount="indefinite"/>
+        </ellipse>
+
+        <!-- ── 4. FLOWING WISPS — long tendrils spreading left across the canvas ── -->
+        <!-- Each wisp is a thick blurred stroke, organic path, different height -->
+
+        <!-- Wisp A — the dominant one, sweeping wide left from pool -->
+        <path d="M 620 475 C 540 468 460 480 370 462 C 280 444 200 458 110 445 C 55 436 20 442 0 438"
+          stroke="var(--ink)" stroke-width="32" fill="none" stroke-linecap="round"
+          filter="url(#smokeBlur)" opacity=".42">
+          <animate attributeName="d"
+            values="M 620 475 C 540 468 460 480 370 462 C 280 444 200 458 110 445 C 55 436 20 442 0 438;
+                    M 620 478 C 542 470 462 483 372 464 C 281 445 202 460 112 446 C 56 437 20 443 0 439;
+                    M 620 475 C 540 468 460 480 370 462 C 280 444 200 458 110 445 C 55 436 20 442 0 438"
+            dur="9s" repeatCount="indefinite"/>
+        </path>
+
+        <!-- Wisp B — lower, thinner, longer reach -->
+        <path d="M 680 520 C 580 512 480 528 380 514 C 270 498 170 512 80 502 C 40 497 10 504 0 502"
+          stroke="var(--ink)" stroke-width="22" fill="none" stroke-linecap="round"
+          filter="url(#smokeBlur)" opacity=".3">
+          <animate attributeName="d"
+            values="M 680 520 C 580 512 480 528 380 514 C 270 498 170 512 80 502 C 40 497 10 504 0 502;
+                    M 680 524 C 582 515 482 531 382 517 C 271 500 171 514 80 504 C 40 499 10 506 0 504;
+                    M 680 520 C 580 512 480 528 380 514 C 270 498 170 512 80 502 C 40 497 10 504 0 502"
+            dur="12s" repeatCount="indefinite"/>
+        </path>
+
+        <!-- Wisp C — high, light, trailing above -->
+        <path d="M 640 440 C 550 430 450 442 340 428 C 240 415 140 428 50 418 C 24 414 8 418 0 416"
+          stroke="var(--ink)" stroke-width="16" fill="none" stroke-linecap="round"
+          filter="url(#smokeBlur)" opacity=".22">
+          <animate attributeName="d"
+            values="M 640 440 C 550 430 450 442 340 428 C 240 415 140 428 50 418 C 24 414 8 418 0 416;
+                    M 640 443 C 552 432 452 445 342 430 C 241 416 141 430 51 419 C 24 415 8 419 0 417;
+                    M 640 440 C 550 430 450 442 340 428 C 240 415 140 428 50 418 C 24 414 8 418 0 416"
+            dur="15s" repeatCount="indefinite"/>
+        </path>
+
+        <!-- Wisp D — ultra-fine feather, almost dissolved -->
+        <path d="M 700 455 C 600 445 500 456 390 444 C 290 433 180 446 90 436 C 44 430 14 434 0 432"
+          stroke="var(--ink)" stroke-width="10" fill="none" stroke-linecap="round"
+          filter="url(#smokeBlur)" opacity=".18">
+        </path>
+
+        <!-- Wisp E — below pool, downward drift -->
+        <path d="M 720 545 C 640 552 540 545 430 555 C 320 565 210 555 120 562 C 60 568 18 565 0 566"
+          stroke="var(--ink)" stroke-width="14" fill="none" stroke-linecap="round"
+          filter="url(#smokeBlur)" opacity=".16">
+        </path>
+
+        <!-- ── 5. INK BOTTLE — tilted ~42°, centre-right, large and unmissable ── -->
+        <!-- translate centres it at ~920,220; scale(2.2) makes it ~230px tall -->
+        <g id="inkPotSVG" transform="translate(920, 220) rotate(-42) scale(2.2)">
+          <!-- Bottle body — square with rounded corners, glass effect -->
+          <rect x="-52" y="-88" width="104" height="116" rx="10"
+            fill="var(--ink)" opacity=".92"/>
+          <!-- Glass highlight — left face shimmer -->
+          <rect x="-52" y="-88" width="104" height="116" rx="10"
+            fill="url(#glassGrad)"/>
+          <!-- Specular highlight strip on bottle body -->
+          <rect x="-44" y="-80" width="14" height="96" rx="5"
+            fill="rgba(255,255,255,.1)"/>
+          <!-- Bottle inner ink — dark pool at bottom half of bottle -->
+          <rect x="-50" y="8" width="100" height="28" rx="5"
+            fill="rgba(0,0,0,.3)"/>
+          <!-- Ink surface line inside bottle -->
+          <line x1="-50" y1="8" x2="50" y2="8"
+            stroke="rgba(255,255,255,.18)" stroke-width=".8"/>
+          <!-- Label panel -->
+          <rect x="-36" y="-72" width="72" height="64" rx="4"
+            fill="rgba(255,255,255,.14)"/>
+          <!-- Label border -->
+          <rect x="-36" y="-72" width="72" height="64" rx="4"
+            fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".9"/>
+          <!-- Label lines — Iroshizuku-style -->
+          <line x1="-26" y1="-56" x2="26" y2="-56" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+          <line x1="-26" y1="-44" x2="26" y2="-44" stroke="rgba(255,255,255,.25)" stroke-width="1.1"/>
+          <line x1="-26" y1="-32" x2="18" y2="-32" stroke="rgba(255,255,255,.2)"  stroke-width="1"/>
+          <line x1="-26" y1="-20" x2="26" y2="-20" stroke="rgba(255,255,255,.2)"  stroke-width="1"/>
+          <line x1="-26" y1="-8"  x2="14" y2="-8"  stroke="rgba(255,255,255,.16)" stroke-width=".9"/>
+          <!-- Decorative corner bracket marks -->
+          <path d="M-36,-72 L-36,-58 M-36,-72 L-22,-72" stroke="rgba(255,255,255,.35)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M36,-72 L36,-58 M36,-72 L22,-72"   stroke="rgba(255,255,255,.35)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M-36,-8 L-36,-22 M-36,-8 L-22,-8"  stroke="rgba(255,255,255,.22)" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <path d="M36,-8 L36,-22 M36,-8 L22,-8"      stroke="rgba(255,255,255,.22)" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <!-- Bottle neck -->
+          <rect x="-22" y="-112" width="44" height="28" rx="5"
+            fill="var(--ink)" opacity=".88"/>
+          <rect x="-22" y="-112" width="44" height="28" rx="5"
+            fill="url(#glassGrad)" opacity=".8"/>
+          <!-- Neck specular -->
+          <rect x="-18" y="-110" width="10" height="24" rx="3"
+            fill="rgba(255,255,255,.14)"/>
+          <!-- Cap — solid, recessed top -->
+          <rect x="-28" y="-132" width="56" height="24" rx="8"
+            fill="rgba(24,20,32,.95)"/>
+          <!-- Cap top sheen -->
+          <rect x="-22" y="-130" width="32" height="9" rx="4"
+            fill="rgba(255,255,255,.2)"/>
+          <!-- Cap band at base -->
+          <rect x="-28" y="-112" width="56" height="4" rx="1"
+            fill="rgba(0,0,0,.35)"/>
+        </g>
+
+        <!-- ── 6. INK STREAM — from bottle mouth down to pool ── -->
+        <!-- Bottle mouth in world coords ≈ (870, 275) after transform; stream ends at pool (780, 490) -->
+        <path id="inkStream"
+          d="M 858 282 C 845 318 824 362 808 402 C 793 440 784 464 782 488"
+          stroke="var(--ink)" stroke-width="9" fill="none" stroke-linecap="round" opacity=".88">
+          <animate attributeName="stroke-width" values="9;11;9" dur="4s" repeatCount="indefinite"/>
+        </path>
+        <!-- Stream centre highlight -->
+        <path
+          d="M 860 285 C 847 320 826 364 810 404 C 795 442 786 466 784 490"
+          stroke="rgba(255,255,255,.22)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Stream widens into pool -->
+        <path
+          d="M 783 480 Q 781 486 780 492"
+          stroke="var(--ink)" stroke-width="18" fill="none" stroke-linecap="round" opacity=".75"/>
+
+        <!-- ── 7. SURFACE TENSION RING — where stream meets pool ── -->
+        <ellipse cx="780" cy="490" rx="22" ry="8"
+          fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2" opacity=".7">
+          <animate attributeName="rx" values="22;32;22" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="ry" values="8;12;8" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".7;.15;.7" dur="3s" repeatCount="indefinite"/>
+        </ellipse>
+
+        <!-- ── 8. SECONDARY DROPLETS — scattered around pool edge ── -->
+        <circle cx="640" cy="508" r="5" fill="var(--ink)" opacity=".55"/>
+        <circle cx="620" cy="496" r="3" fill="var(--ink)" opacity=".4"/>
+        <circle cx="900" cy="520" r="4" fill="var(--ink)" opacity=".38"/>
+        <circle cx="918" cy="505" r="2.5" fill="var(--ink)" opacity=".3"/>
+        <circle cx="870" cy="540" r="3.5" fill="var(--ink)" opacity=".32"/>
+
+        <!-- ── 9. FOREGROUND PAPER TEXTURE — subtle lines at bottom ── -->
+        <line x1="0" y1="620" x2="1200" y2="620" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="0" y1="648" x2="1200" y2="648" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+        <line x1="0" y1="675" x2="1200" y2="675" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+
+      </g>
+    </svg>
+
+    <!-- ── CONTENT OVERLAY — text and currently inked card sit on top ── -->
+    <div class="ink-panel-content">
+      <div class="sec-tag pers rv" style="color:rgba(255,255,255,.45)">Fountain Pens</div>
+      <h2 class="h1 rv" style="color:#fff">The art of the <em style="color:var(--ink-lt)">fountain pen.</em></h2>
+      <div class="pens-g" style="margin-top:1.5rem">
+        <div class="rv">
+          <p class="body" style="max-width:none;color:rgba(255,255,255,.62)">There is something unhurried about writing with a fountain pen — the deliberateness of the nib against paper, the consideration required before ink flows. After years of engineering and administration, the fountain pen remains a quiet counterpoint: analogue, tactile, and irreducibly personal.</p>
+          <p class="body" style="max-width:none;margin-top:1rem;color:rgba(255,255,255,.3);font-style:italic">↓ Clicking an ink swatch changes this site's accent colour.</p>
+        </div>
+        <div class="ci rv d2">
+          <div class="ci-lbl">
+            <span class="ci-live-dot"></span>
+            Currently Inked
+          </div>
+          <div class="ci-sw" style="background:#7c2040"></div>
+          <div class="ci-pen">Lamy 2000</div>
+          <div class="ci-ink-nm">Pilot Iroshizuku · Yama-budo (山葡萄)</div>
+          <div class="ci-note">The Lamy 2000 is Bauhaus discipline in Makrolon — designed in 1966, unchanged since, because it needed no revision. Paired with Iroshizuku Yama-budo (wild grape): a deep burgundy-mauve that shifts from plum to violet as the light changes. Writing with this combination is like a sustained low note — unhurried, resonant, complete.</div>
+        </div>
       </div>
     </div>
+
+  </div><!-- /ink-panel-hero -->
+
+  <!-- ── PEN CARDS + INK LAB — below the dramatic panel ── -->
+  <div class="sec-in" style="padding-top:3rem">
     <div class="pen-cards rv">
+      <div class="pcard"><div class="pnib">BB · Makrolon</div><div class="pm">Lamy 2000</div><div class="pb">Lamy · Germany</div><div class="pn">The Bauhaus classic. Piston filler, broad Broad nib, writes like the pen itself has opinions. Currently inked.</div></div>
       <div class="pcard"><div class="pnib">F · Stainless</div><div class="pm">TWSBI Eco</div><div class="pb">TWSBI · Taiwan</div><div class="pn">Crystal-clear piston-filler. Goes everywhere — reliable enough for meetings.</div></div>
       <div class="pcard"><div class="pnib">M · Gold 14K</div><div class="pm">Platinum #3776 Century</div><div class="pb">Platinum · Japan</div><div class="pn">Slip-and-seal cap. Keeps ink fresh for months. Rewards patience.</div></div>
       <div class="pcard"><div class="pnib">EF · Steel</div><div class="pm">Pilot Kakuno</div><div class="pb">Pilot · Japan</div><div class="pn">Deceptively simple. Smooth and consistent. Genuine everyday carry.</div></div>
+      <div class="pcard"><div class="pnib">M · Gold 18K</div><div class="pm">Pilot Custom 742</div><div class="pb">Pilot · Japan</div><div class="pn">The softest nib in the collection. Flexes just enough to reward a light hand.</div></div>
+      <div class="pcard"><div class="pnib">F · Steel</div><div class="pm">Kaweco Sport</div><div class="pb">Kaweco · Germany</div><div class="pn">Pocket-sized. Clicks into the cap for a full-length writer. For the field.</div></div>
     </div>
     <div class="ink-lab rv">
       <div class="ink-lab-hd">The Ink Lab</div>
@@ -1548,10 +2417,158 @@ body.mode-pers{
   </div>
 </section>
 
-<!-- ── Writing / Blog ── -->
+<!-- ── Now / Status page ── -->
+<section class="sec" id="now-section">
+  <div class="sec-in">
+    <div class="sec-tag pers rv">Now</div>
+    <h2 class="h1 rv">What I'm doing <em>now.</em></h2>
+    <p class="body rv" style="margin-bottom:0">A living snapshot — updated whenever something significant shifts. Inspired by the <a href="https://nownownow.com" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;text-underline-offset:2px">/now movement</a>.</p>
+    <div class="now-grid">
+      <div class="now-card border-ink rv d1">
+        <div class="now-card-hd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Currently
+        </div>
+        <div class="now-card-body">
+          <span class="now-dot-live"></span>
+          <strong>Deputy Secretary & Staff Officer</strong><br>
+          to the Chief Secretary, Home Department,<br>
+          Government of Sikkim · Gangtok
+        </div>
+        <div class="now-card-sub">Currently undergoing training at LBSNAA, Mussoorie — AI Champion Programme for Digital Transformation, as a Master Trainer</div>
+      </div>
+      <div class="now-card rv d2">
+        <div class="now-card-hd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          Reading
+        </div>
+        <div class="now-card-body">
+          <div class="now-reading-inner">
+            <div id="nowReadingCover" class="now-reading-cover" style="background:var(--g2);display:flex;align-items:center;justify-content:center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--g4)" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+            </div>
+            <div>
+              <strong id="nowReadingTitle">Touring in Sikkim and Tibet</strong>
+              <div class="now-card-sub" id="nowReadingAuthor">David Macdonald · 1930</div>
+              <div class="now-card-sub" style="margin-top:.35rem;color:var(--ink-mid)">From the Sikkim Collection →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="now-card rv d1">
+        <div class="now-card-hd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          Working on
+        </div>
+        <div class="now-card-body"><strong>LBSNAA · AI Champion Programme</strong> — training as a Master Trainer in AI for Digital Transformation at the Lal Bahadur Shastri National Academy of Administration, Mussoorie.</div>
+      </div>
+      <div class="now-card rv d2">
+        <div class="now-card-hd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Location &amp; Weather
+        </div>
+        <div class="now-card-body"><strong>Gangtok, East Sikkim</strong></div>
+        <div class="weather-wrap"><div class="weather-widget" id="weatherWidget"><span class="weather-loading">Loading Gangtok weather…</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep"/>
+
+<!-- ── Sikkim Timeline ── -->
+<section class="sec" id="sikkim-timeline">
+  <div class="sec-in">
+    <div class="sec-tag pers rv">Sikkim · A Brief History</div>
+    <h2 class="h1 rv">The land that <em>shaped</em> me.</h2>
+    <p class="body rv" style="margin-bottom:0">Sikkim's history is inseparable from its geography — a tiny kingdom at the crossroads of Nepal, Bhutan, Tibet, and India. Understanding its past is understanding its present governance.</p>
+    <div class="stl rv d1">
+      <div class="stl-item">
+        <div class="stl-yr">8th Century</div>
+        <div class="stl-title">First settlements & the Lepcha people</div>
+        <div class="stl-body">The Lepchas, considered the earliest inhabitants, called Sikkim "Nye-mae-el" — hidden paradise. The Tista River valley and the Himalayan foothills were home to animist communities living in close harmony with the forest.</div>
+        <span class="stl-tag">Origins</span>
+      </div>
+      <div class="stl-item">
+        <div class="stl-yr">1642</div>
+        <div class="stl-title">Chogyal Kingdom founded at Yuksom</div>
+        <div class="stl-body">Three Tibetan lamas and Phuntsog Namgyal established the first Chogyal (divine ruler) at Yuksom in West Sikkim — the founding moment of the Sikkim monarchy. The Namgyal dynasty would rule for over three centuries.</div>
+        <span class="stl-tag">Kingdom</span>
+      </div>
+      <div class="stl-item">
+        <div class="stl-yr">1890</div>
+        <div class="stl-title">Anglo-Sikkimese Treaty & British Protectorate</div>
+        <div class="stl-body">Sikkim became a British protectorate under the Anglo-Sikkimese Treaty. The British political officer served as de facto administrator, establishing modern roads, telegraph lines, and administrative structures that form the basis of governance today.</div>
+        <span class="stl-tag">Colonial Era</span>
+      </div>
+      <div class="stl-item">
+        <div class="stl-yr">1947</div>
+        <div class="stl-title">Independence of India — Sikkim remains a protectorate</div>
+        <div class="stl-body">When India gained independence, Sikkim did not immediately merge. The Chogyal continued to rule under an Indian Protectorate agreement, maintaining its distinct identity, stamps, and governance — a unique political status.</div>
+        <span class="stl-tag">Transition</span>
+      </div>
+      <div class="stl-item">
+        <div class="stl-yr">1975</div>
+        <div class="stl-title">Merger with India — the 22nd State</div>
+        <div class="stl-body">A referendum and subsequent legislative resolution led to Sikkim becoming the 22nd state of India on 16 May 1975. The Chogyal era ended; elected government began. This remains one of the most studied political transitions in South Asian history.</div>
+        <span class="stl-tag">Statehood</span>
+      </div>
+      <div class="stl-item">
+        <div class="stl-yr">2003</div>
+        <div class="stl-title">India's first fully organic state — a declaration</div>
+        <div class="stl-body">Sikkim began its transition to fully organic agriculture, banning chemical fertilisers and pesticides. By 2016, it was certified as India's first 100% organic state — an achievement in environmental policy widely studied internationally.</div>
+        <span class="stl-tag">Environment</span>
+      </div>
+      <div class="stl-item">
+        <div class="stl-yr">2023</div>
+        <div class="stl-title">Glacial Lake Outburst Flood — Teesta disaster</div>
+        <div class="stl-body">On 4 October 2023, South Lhonak Lake in North Sikkim burst, unleashing a catastrophic flood down the Teesta River. Over 100 lives were lost, infrastructure was devastated. Disaster response and rebuilding continue to shape governance priorities.</div>
+        <span class="stl-tag">Disaster Response</span>
+      </div>
+      <div class="stl-item stl-statehood">
+        <div class="stl-yr">2025</div>
+        <div class="stl-title">50th Statehood Anniversary — half a century of democratic governance</div>
+        <div class="stl-body">On 16 May 2025, Sikkim marked fifty years since its merger with India — the Golden Jubilee of Statehood. From a landlocked Himalayan kingdom in 1975 to India's first fully organic state, the smallest state in the Union has built one of its most remarkable governance records: consistent progress in literacy, health, ecology, and per-capita income; zero hunger recognition; and a model of Himalayan conservation studied internationally. The anniversary was a moment of taking stock — and for the officers who serve it, a reminder of why the work matters.</div>
+        <span class="stl-tag stl-tag-gold">Golden Jubilee · 50 Years of Statehood</span>
+      </div>
+    </div>
+    <!-- Sikkim videos — compact side-by-side grid -->
+    <div class="rv" style="margin-top:3rem">
+      <div style="font-size:.58rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:1rem">Sikkim — In Focus</div>
+      <div class="yt-grid">
+        <!-- Video 1 -->
+        <a href="https://www.youtube.com/watch?v=ndW9FxDJTJc" target="_blank" rel="noopener noreferrer" class="yt-card">
+          <div class="yt-thumb">
+            <img src="https://i.ytimg.com/vi/ndW9FxDJTJc/mqdefault.jpg" alt="Sikkim — Through the Lens" loading="lazy"
+              onerror="this.src='https://i.ytimg.com/vi/ndW9FxDJTJc/hqdefault.jpg'"/>
+            <div class="yt-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><polygon points="8,6 20,12 8,18"/></svg></div>
+          </div>
+          <div class="yt-meta">
+            <div class="yt-title">Sikkim — Through the Lens</div>
+            <div class="yt-sub">Documentary</div>
+          </div>
+        </a>
+        <!-- Video 2 -->
+        <a href="https://youtu.be/1h2_QtuwEfw?feature=shared" target="_blank" rel="noopener noreferrer" class="yt-card">
+          <div class="yt-thumb">
+            <img src="https://i.ytimg.com/vi/1h2_QtuwEfw/mqdefault.jpg" alt="Sikkim — Heritage &amp; Culture" loading="lazy"
+              onerror="this.src='https://i.ytimg.com/vi/1h2_QtuwEfw/hqdefault.jpg'"/>
+            <div class="yt-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><polygon points="8,6 20,12 8,18"/></svg></div>
+          </div>
+          <div class="yt-meta">
+            <div class="yt-title">Sikkim — Heritage &amp; Culture</div>
+            <div class="yt-sub">Cultural film</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Writing ── -->
 <section class="sec" id="blog">
   <div class="sec-in">
-    <div class="sec-tag pers rv">08 — Writing</div>
+    <div class="sec-tag pers rv">Writing</div>
     <h2 class="h1 rv">Under the <em class="pers">Seemal Tree</em></h2>
     <p class="body rv" style="margin-bottom:2.5rem">A personal weblog maintained 2014–2016, before joining the civil service. Technology, current affairs, and travel. Presently on hiatus.</p>
     <div class="blog-g">
@@ -1566,7 +2583,7 @@ body.mode-pers{
 <!-- ── Contact ── -->
 <section class="sec" id="contact">
   <div class="sec-in">
-    <div class="sec-tag pro rv">09 — Correspondence</div>
+    <div class="sec-tag pro rv">Correspondence</div>
     <div class="contact-top rv">
       <p class="ct-intro">"Tonnes of dreams loaded."</p>
       <p class="ct-sub">Whether you are a fellow officer, researcher, Sikkimese, pen enthusiast, or someone who found this page.</p>
@@ -1574,6 +2591,7 @@ body.mode-pers{
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
         Share this page
       </button>
+
     </div>
     <div class="clinks-h rv d2">
       <a href="mailto:sunny.kharel@gov.in" class="cl-h"><div class="cl-h-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div><div class="cl-h-pl">Email</div><div class="cl-h-hdl">sunny.kharel@gov.in</div></a>
@@ -1581,6 +2599,11 @@ body.mode-pers{
       <a href="https://www.facebook.com/share/1CShPX9UmQ/" target="_blank" rel="noopener" class="cl-h"><div class="cl-h-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div><div class="cl-h-pl">Facebook</div><div class="cl-h-hdl">Sunny Kharel</div></a>
       <a href="https://seemalkofedh.wordpress.com" target="_blank" rel="noopener" class="cl-h"><div class="cl-h-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 16v-5H7l5-9v5h4l-5 9z"/></svg></div><div class="cl-h-pl">Blog</div><div class="cl-h-hdl">Under the Seemal Tree</div></a>
       <a href="https://kharel-blackbug.github.io/tiger-library/" target="_blank" rel="noopener" class="cl-h"><div class="cl-h-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12zM10 9h8v2h-8zm0-3h8v2h-8zm0 6h5v2h-5z"/></svg></div><div class="cl-h-pl">Library</div><div class="cl-h-hdl">Tiger's Library</div></a>
+    </div>
+    <!-- QR Code -->
+    <div class="qr-wrap rv d3">
+      <img id="qrImg" class="qr-img" alt="QR code linking to this site" loading="lazy"/>
+      <div class="qr-lbl">Scan to share this page</div>
     </div>
   </div>
 </section>
@@ -1684,6 +2707,14 @@ function applyInk(ink, save=true) {
   if (c) c.style.stroke = ink.hex;
 
   if (save) try { localStorage.setItem('sk_ink', JSON.stringify(ink)); } catch(e) {}
+
+  // Restart pen illustration animations so they replay with new ink colour
+  const penSVG = document.getElementById('penIllustration');
+  if (penSVG) {
+    penSVG.querySelectorAll('animate').forEach(a => {
+      try { a.beginElement(); } catch(e) {}
+    });
+  }
 }
 
 /* Build ink lab — only in the Pens section (no floating nav panel) */
@@ -1714,17 +2745,23 @@ buildInks();
 /* ── Gallery data (sanitised on render) ── */
 const GAL_DEF = [
   {src:'uploads/grievance-hearing.jpg',cap:'Public grievance hearing · Soreng Sub-Division',pos:'center top'},
+  {src:'uploads/presidential-visit.jpg',cap:'Presidential visit · Raj Bhawan, Gangtok',pos:'center center'},
+  {src:'uploads/republic-day-soreng.jpg',cap:'Republic Day celebration · Soreng, January 2024',pos:'center center'},
   {src:'uploads/sushasan-saptah.jpg',cap:'Sushasan Saptah — Grievance Redressal Camp · December 2024'},
-  {src:'uploads/sveep-marathon.jpg',cap:'SVEEP voter awareness — MTB Marathon · Soreng'},
-  {src:'uploads/tunnel-inspection.jpg',cap:'Infrastructure inspection'},
+  {src:'uploads/photo-coordination.jpg',cap:'Field coordination · Soreng Sub-Division',pos:'center top'},
+  {src:'uploads/sird-interaction.jpg',cap:'SIRD interaction · Gangtok',pos:'center top'},
   {src:'uploads/disaster-relief.jpg',cap:'Disaster Management relief · Soreng District'},
-  {src:'uploads/photo-2025a.jpg',cap:'At the Sikkim Legislative Assembly',pos:'center 30%'},
+  {src:'uploads/photo-ceremony.jpg',cap:'Official ceremony · Soreng District',pos:'center top'},
   {src:'uploads/independence-day.jpg',cap:'77th Independence Day · Chakung'},
+  {src:'uploads/sdm-vehicle.jpg',cap:'SDM Soreng — on duty',pos:'center center'},
+  {src:'uploads/lbsnaa-mussoorie.jpg',cap:'LBSNAA, Mussoorie · Foundation Training',pos:'center top'},
+  {src:'uploads/just-work-things.jpg',cap:'Just work things.',pos:'center top'},
   {src:'uploads/field-briefing.jpg',cap:'Field briefing · Soreng'},
   {src:'uploads/panchayat-chakung.jpg',cap:'Gram Panchayat meeting · Chakung'},
+  {src:'uploads/photo-official-duty.jpg',cap:'On official duty · Soreng',pos:'center top'},
+  {src:'uploads/photo-2025a.jpg',cap:'At the Sikkim Legislative Assembly',pos:'center 30%'},
   {src:'uploads/photo-2026.jpg',cap:'Departmental meeting · Gangtok'},
-  {src:'uploads/site-inspection.jpg',cap:'Damage assessment · field inspection'},
-  {src:'uploads/public-gathering.jpg',cap:'Field engagement · Soreng hills'},
+  {src:'uploads/sveep-marathon.jpg',cap:'SVEEP voter awareness — MTB Marathon · Soreng'},
 ];
 const GAL_CLASSES=['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10','g11','g12'];
 let galData;
@@ -1817,7 +2854,7 @@ const PRESS_DEF = [
     hl:'Sikkim begins bringing back citizens stranded during COVID-19 lockdown',
     project:'The nationwide lockdown imposed in March 2020 stranded thousands of Sikkimese citizens across India. The Government of Sikkim established a State Task Force Cell to coordinate the safe return of its citizens.',
     role:'As part of the core State Coordination team (then serving as Private Secretary to the Minister, Buildings Housing & Transport), contributed to coordinating the logistics, communication, and documentation for repatriation of stranded citizens.',
-    impact:'Over 1,200 Sikkimese citizens were safely repatriated to the state in multiple rounds of coordinated evacuation, at a time of significant public health and administrative challenge.',
+    impact:'Over 5,100 Sikkimese citizens were safely repatriated to the state in multiple rounds of coordinated evacuation, at a time of significant public health and administrative challenge.',
     url:'https://nenow.in/north-east-news/sikkim/sikkim-begins-bringing-back-stranded-people-amid-covid-19-lockdown.html'
   }
 ];
@@ -2054,7 +3091,7 @@ document.querySelectorAll('.rv').forEach(el=>{
 
 /* ── Counter animation ── */
 (function(){
-  const DATA=[{t:2017,s:'',p:''},{t:1200,s:'+',p:'~'},{t:7,s:'',p:''},{t:8,s:'+',p:''}];
+  const DATA=[{t:2017,s:'',p:''},{t:5100,s:'+',p:''},{t:7,s:'',p:''},{t:8,s:'+',p:''}];
   const counters=document.querySelectorAll('.si-n');
   const obs=new IntersectionObserver(entries=>{
     entries.forEach((e,i)=>{
@@ -2178,24 +3215,20 @@ if(document.startViewTransition){
   };
 
   function enterSection(side, clickX, clickY) {
-    sessionStorage.setItem('gate_seen', side); // store which section was chosen
+    sessionStorage.setItem('gate_seen', side);
 
     const dest = document.querySelector(DEST[side]);
     if (!dest) return;
 
-    // ── Apply section mode — hides the other section ──
-    document.body.classList.remove('mode-pro','mode-pers');
-    document.body.classList.add(side === 'pro' ? 'mode-pro' : 'mode-pers');
-
-    // Update nav mode badge
-    const badge = document.getElementById('nModeBadge');
-    const label = document.getElementById('nModeLabel');
-    if (badge && label) {
-      badge.className = 'n-mode-badge ' + (side === 'pro' ? 'pro-badge' : 'pers-badge');
-      label.textContent = side === 'pro' ? 'Professional' : 'Personal';
-    }
-
     if (reducedMotion) {
+      document.body.classList.remove('mode-pro','mode-pers');
+      document.body.classList.add(side === 'pro' ? 'mode-pro' : 'mode-pers');
+      const badge = document.getElementById('nModeBadge');
+      const label = document.getElementById('nModeLabel');
+      if (badge && label) {
+        badge.className = 'n-mode-badge ' + (side === 'pro' ? 'pro-badge' : 'pers-badge');
+        label.textContent = side === 'pro' ? 'Professional' : 'Personal';
+      }
       gate.classList.add('gone');
       document.body.classList.remove('gate-active');
       document.body.classList.add('gate-done');
@@ -2203,15 +3236,18 @@ if(document.startViewTransition){
       return;
     }
 
-    // Wipe: dark ripple from click origin
+    // Step 1 — scroll destination into position BEFORE gate starts fading
+    // This prevents any flash of unstyled/hidden content during transition
+    dest.scrollIntoView({ behavior: 'instant' });
+
+    // Step 2 — wipe ripple from click origin
     if (gateWipe && clickX !== undefined) {
       gateWipe.style.display = 'block';
       gateWipe.style.background = WIPE_COLOUR[side];
-      gateWipe.style.opacity = '0.18';
+      gateWipe.style.opacity = '0.15';
       gateWipe.style.borderRadius = '50%';
       gateWipe.style.transform = 'scale(0)';
       gateWipe.style.transition = 'none';
-
       const maxR = Math.hypot(
         Math.max(clickX, window.innerWidth  - clickX),
         Math.max(clickY, window.innerHeight - clickY)
@@ -2220,32 +3256,33 @@ if(document.startViewTransition){
       gateWipe.style.height = maxR + 'px';
       gateWipe.style.left   = (clickX - maxR / 2) + 'px';
       gateWipe.style.top    = (clickY - maxR / 2) + 'px';
-
-      void gateWipe.offsetWidth;
-
-      gateWipe.style.transition = 'transform .65s cubic-bezier(.4,0,.2,1), opacity .4s ease';
+      void gateWipe.offsetWidth; // force reflow
+      gateWipe.style.transition = 'transform .6s cubic-bezier(.4,0,.2,1), opacity .35s ease';
       gateWipe.style.transform  = 'scale(1)';
     }
 
-    setTimeout(() => { gate.classList.add('exiting'); }, 180);
+    // Step 3 — gate begins fading after brief hold
+    setTimeout(() => { gate.classList.add('exiting'); }, 160);
 
+    // Step 4 — gate fully gone; NOW apply mode (sections hidden only after gate is invisible)
     setTimeout(() => {
+      document.body.classList.remove('mode-pro','mode-pers');
+      document.body.classList.add(side === 'pro' ? 'mode-pro' : 'mode-pers');
+      const badge = document.getElementById('nModeBadge');
+      const label = document.getElementById('nModeLabel');
+      if (badge && label) {
+        badge.className = 'n-mode-badge ' + (side === 'pro' ? 'pro-badge' : 'pers-badge');
+        label.textContent = side === 'pro' ? 'Professional' : 'Personal';
+      }
       gate.classList.add('gone');
       document.body.classList.remove('gate-active');
       document.body.classList.add('gate-done');
-
-      // Scroll AFTER gate is gone (avoids gate covering content)
-      const dest = document.querySelector(DEST[side]);
-      if (dest) dest.scrollIntoView({ behavior: 'instant' });
-
+      // Clean up wipe
       if (gateWipe) {
         gateWipe.style.opacity = '0';
-        setTimeout(() => {
-          gateWipe.style.transform = 'scale(0)';
-          gateWipe.style.display = 'none';
-        }, 450);
+        setTimeout(() => { gateWipe.style.display = 'none'; }, 400);
       }
-    }, 720);
+    }, 820);
   }
 
   /* -- Click handlers -- */
@@ -2408,9 +3445,383 @@ if(document.startViewTransition){
   });
 })();
 
+/* ═══════════════════════════════════════════════════════════
+   NEW FEATURES JAVASCRIPT
+═══════════════════════════════════════════════════════════ */
+
+/* ── 1. SEARCH (Ctrl+K / Cmd+K) ──────────────────────────
+   Searches through a pre-built index of all site content.
+   Supports fuzzy matching, keyboard navigation, highlight. */
+var SEARCH_INDEX = [
+  // Professional
+  {zone:'pro', section:'#about',     title:'Profile — About Sunny Kharel',     text:'SCS officer deputy secretary home department Gangtok Sikkim Holy Cross School M S Ramaiah Institute Technology Oracle front-end developer civil service 2017'},
+  {zone:'pro', section:'#career',    title:'Service Record — Career Timeline',  text:'deputy secretary home department SDM soreng sub-divisional magistrate private secretary minister under secretary buildings housing transport COVID repatriation LBSNAA AI champion digital transformation master trainer'},
+  {zone:'pro', section:'#map',       title:'Postings — Sikkim Districts',       text:'Gangtok Soreng Mangan Namchi Gyalshing Pakyong postings district map six districts returning officer election'},
+  {zone:'pro', section:'#gallery',   title:'Gallery — Photographs from Service',text:'field photos grievance hearing sveep marathon tunnel inspection disaster relief independence day'},
+  {zone:'pro', section:'#press',     title:'Press & Media',                     text:'India Today NE NITI Aayog aspirational districts programme soreng rank national COVID lockdown repatriation election bye-election state master trainer'},
+  {zone:'pro', section:'#education', title:'Education & Qualifications',        text:'BE computer science engineering VTU Ramaiah Oracle foundation training LBSNAA ECI state level master trainer NIDM'},
+  // Personal
+  {zone:'per', section:'#library',   title:"Tiger's Library — Book Catalogue", text:'books literature public policy Himalayan history Sikkim philosophy technology biography mountains governance fiction essays poetry Buddhism'},
+  {zone:'per', section:'#pens',      title:'Fountain Pens — The Ink Lab',      text:'TWSBI Eco Platinum 3776 Pilot Kakuno Shin-Kai Yama-Budo Bamboo Forest Oxblood Imperial Purple Sapphire ink swatch nib stainless steel gold'},
+  {zone:'per', section:'#now-section',title:'Now — Current Status',            text:'now currently LBSNAA mussoorie AI champion digital transformation master trainer Gangtok East Sikkim weather'},
+  {zone:'per', section:'#sikkim-timeline', title:'Sikkim — A Brief History',   text:'Chogyal Lepcha 1642 Yuksom 1975 merger organic flood Teesta history kingdom statehood'},
+  {zone:'per', section:'#blog',      title:'Writing — Under the Seemal Tree',  text:'Bengaluru road trip kill switch factory reset protection demonetisation blog 2014 2016'},
+  {zone:'both',section:'#contact',   title:'Contact & Correspondence',          text:'email LinkedIn Facebook sunny.kharel@gov.in share QR print'},
+];
+
+function highlight(text, query) {
+  if (!query) return escHtml(text);
+  var re = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
+  return escHtml(text).replace(re, '<span class="sr-mark">$1</span>');
+}
+
+function openSearch() {
+  var overlay = document.getElementById('search-overlay');
+  if (!overlay) return;
+  overlay.classList.add('open');
+  var inp = document.getElementById('searchInput');
+  if (inp) { inp.value=''; inp.focus(); renderSearch(''); }
+}
+function closeSearch() {
+  var overlay = document.getElementById('search-overlay');
+  if (overlay) overlay.classList.remove('open');
+}
+
+function renderSearch(q) {
+  var res = document.getElementById('searchResults');
+  if (!res) return;
+  var query = q.trim().toLowerCase();
+  var results = !query ? SEARCH_INDEX.slice(0,6) : SEARCH_INDEX.filter(function(item){
+    return (item.title+' '+item.text).toLowerCase().indexOf(query) > -1;
+  });
+  if (!results.length) {
+    res.innerHTML = '<div class="search-empty">No results for "' + escHtml(q) + '"</div>';
+    return;
+  }
+  res.innerHTML = results.map(function(item, i){
+    var zoneLabel = item.zone === 'pro' ? 'Professional' : item.zone === 'per' ? 'Personal' : 'General';
+    var excerpt = item.text.split(' ').slice(0,12).join(' ') + '…';
+    return '<a class="search-result" href="' + item.section + '" data-i="'+i+'">' +
+      '<div class="sr-zone">' + zoneLabel + '</div>' +
+      '<div class="sr-title">' + highlight(item.title, query) + '</div>' +
+      '<div class="sr-excerpt">' + highlight(excerpt, query) + '</div>' +
+      '</a>';
+  }).join('');
+}
+
+(function initSearch() {
+  var inp = document.getElementById('searchInput');
+  var overlay = document.getElementById('search-overlay');
+  var nBtn = document.getElementById('nSearchBtn');
+
+  if (nBtn) nBtn.addEventListener('click', openSearch);
+
+  // Ctrl+K / Cmd+K
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      e.preventDefault();
+      if (overlay && overlay.classList.contains('open')) closeSearch();
+      else openSearch();
+    }
+    if (e.key === 'Escape' && overlay && overlay.classList.contains('open')) closeSearch();
+  });
+
+  if (inp) inp.addEventListener('input', function(){ renderSearch(this.value); });
+
+  // Click links in results — switch mode if needed
+  if (overlay) {
+    overlay.addEventListener('click', function(e) {
+      var link = e.target.closest('.search-result');
+      if (link) {
+        e.preventDefault();
+        closeSearch();
+        var href = link.getAttribute('href');
+        // Determine which zone and switch mode if needed
+        var item = SEARCH_INDEX.find(function(it){ return it.section === href; });
+        if (item) {
+          var needMode = item.zone === 'pro' ? 'mode-pro' : item.zone === 'per' ? 'mode-pers' : null;
+          if (needMode && !document.body.classList.contains(needMode)) {
+            document.body.classList.remove('mode-pro','mode-pers');
+            document.body.classList.add(needMode);
+            sessionStorage.setItem('gate_seen', needMode === 'mode-pro' ? 'pro' : 'pers');
+            var badge = document.getElementById('nModeBadge');
+            var lbl = document.getElementById('nModeLabel');
+            if (badge) badge.className = 'n-mode-badge ' + (needMode === 'mode-pro' ? 'pro-badge' : 'pers-badge');
+            if (lbl) lbl.textContent = needMode === 'mode-pro' ? 'Professional' : 'Personal';
+          }
+        }
+        setTimeout(function(){
+          var target = document.querySelector(href);
+          if (target) target.scrollIntoView({behavior:'smooth'});
+        }, 50);
+      }
+      if (e.target === overlay) closeSearch();
+    });
+  }
+})();
+
+
+/* ── 2. WEATHER WIDGET — Gangtok via wttr.in ──────────────
+   Uses wttr.in JSON API (free, no key required). */
+(function initWeather() {
+  var widget = document.getElementById('weatherWidget');
+  if (!widget) return;
+
+  var ICONS = {
+    113:'☀️', 116:'⛅', 119:'☁️', 122:'☁️',
+    143:'🌫️', 176:'🌦️', 185:'🌧️', 200:'⛈️',
+    227:'❄️', 230:'❄️', 248:'🌫️', 260:'🌫️',
+    263:'🌦️', 266:'🌧️', 281:'🌧️', 284:'🌧️',
+    293:'🌦️', 296:'🌧️', 299:'🌧️', 302:'🌧️',
+    305:'🌧️', 308:'🌧️', 311:'🌧️', 314:'🌧️',
+    317:'🌨️', 320:'🌨️', 323:'🌨️', 326:'🌨️',
+    329:'❄️', 332:'❄️', 335:'❄️', 338:'❄️',
+    350:'🌧️', 353:'🌦️', 356:'🌧️', 359:'🌧️',
+    362:'🌨️', 365:'🌨️', 368:'🌨️', 371:'❄️',
+    374:'🌨️', 377:'🌨️', 386:'⛈️', 389:'⛈️',
+    392:'🌨️', 395:'❄️',
+  };
+
+  fetch('https://wttr.in/Gangtok?format=j1')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var cur = d.current_condition[0];
+      var code = parseInt(cur.weatherCode);
+      var icon = ICONS[code] || '🌡️';
+      var tempC = cur.temp_C;
+      var desc = cur.weatherDesc[0].value;
+      var feels = cur.FeelsLikeC;
+      var humidity = cur.humidity;
+      widget.innerHTML =
+        '<span class="weather-icon">' + icon + '</span>' +
+        '<div class="weather-info">' +
+          '<span class="weather-temp">' + tempC + '°C</span>' +
+          '<span class="weather-desc">' + escHtml(desc) + '</span>' +
+          '<span class="weather-loc">📍 Gangtok · feels ' + feels + '°C · ' + humidity + '% humidity</span>' +
+        '</div>';
+    })
+    .catch(function(){
+      widget.innerHTML = '<span class="weather-loading">Weather unavailable</span>';
+    });
+})();
+
+
+/* ── 3. QR CODE ────────────────────────────────────────────
+   Free QR service via api.qrserver.com — no key needed. */
+(function initQR() {
+  var img = document.getElementById('qrImg');
+  if (!img) return;
+  var url = encodeURIComponent(location.href.split('?')[0].split('#')[0]);
+  img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=' + url + '&color=2a3d2e&bgcolor=fafaf7&margin=6';
+  img.alt = 'QR code: ' + location.href;
+})();
+
+
+/* ── 4. DISTRICT MAP TOOLTIPS ──────────────────────────────
+   Rich tooltips on Sikkim map districts with history & facts. */
+(function initMapTooltips() {
+  var tooltip = document.getElementById('districtTooltip');
+  if (!tooltip) return;
+
+  var DISTRICT_INFO = {
+    mangan: {
+      name: 'Mangan · North Sikkim',
+      body: 'Home to the Lhonak glaciers, Gurudongmar Lake (5,430m), and the Teesta headwaters. Headquarters of North Sikkim — Sikkim\'s largest and least populated district.',
+      tag: 'North Sikkim'
+    },
+    gangtok: {
+      name: 'Gangtok · East Sikkim',
+      body: 'State capital and largest city. Seat of the Chogyal palace (Tsuklakhang), Raj Bhavan, High Court, Secretariat, and most central government offices. Current posting.',
+      tag: 'Current Posting'
+    },
+    pakyong: {
+      name: 'Pakyong · South-East Sikkim',
+      body: 'Newest district (created 2023). Home to Sikkim\'s only airport — Pakyong Airport. Known for cardamom farming and the Khecheopalri Lake pilgrimage.',
+      tag: 'South-East'
+    },
+    namchi: {
+      name: 'Namchi · South Sikkim',
+      body: 'South Sikkim\'s administrative centre. Site of the 87-ft Guru Padmasambhava statue and Siddhesvara Dham. Warmest district — tea and large-cardamom country.',
+      tag: 'South Sikkim'
+    },
+    gyalshing: {
+      name: 'Gyalshing · West Sikkim',
+      body: 'Home to Yuksom — founding capital of the Chogyal kingdom (1642) and base camp for Kanchenjunga trekkers. Dense forests and traditional Lepcha-Bhutia culture.',
+      tag: 'West Sikkim'
+    },
+    soreng: {
+      name: 'Soreng · South-West Sikkim',
+      body: 'Newest district (2023). SDM posting 2023–2025. Ranked #1 nationally in NITI Aayog\'s Aspirational Districts Programme, May 2023. Orange & cardamom heartland.',
+      tag: 'Former SDM Posting'
+    }
+  };
+
+  document.querySelectorAll('.d-path').forEach(function(path) {
+    var key = path.dataset.d;
+    if (!DISTRICT_INFO[key]) return;
+    var info = DISTRICT_INFO[key];
+
+    path.addEventListener('mouseenter', function(e) {
+      tooltip.innerHTML =
+        '<div class="d-tt-name">' + escHtml(info.name) + '</div>' +
+        '<div class="d-tt-body">' + escHtml(info.body) + '</div>' +
+        '<span class="d-tt-tag">' + escHtml(info.tag) + '</span>';
+      tooltip.classList.add('vis');
+      moveTooltip(e);
+    });
+    path.addEventListener('mousemove', moveTooltip);
+    path.addEventListener('mouseleave', function() {
+      tooltip.classList.remove('vis');
+    });
+  });
+
+  function moveTooltip(e) {
+    var x = e.clientX + 14;
+    var y = e.clientY - 10;
+    // Prevent going off-screen right
+    if (x + 240 > window.innerWidth) x = e.clientX - 254;
+    if (y + 120 > window.innerHeight) y = e.clientY - 130;
+    tooltip.style.left = x + 'px';
+    tooltip.style.top  = y + 'px';
+  }
+})();
+
+
+/* ── 5. SEASONAL HERO GRADIENT ─────────────────────────────
+   Automatically shifts the gate/hero palette based on the
+   current month — Spring green, Monsoon teal, Autumn amber,
+   Winter blue. Subtle shift, not a hard override. */
+(function initSeasonalGradient() {
+  var month = new Date().getMonth(); // 0=Jan
+  var ROOT = document.documentElement;
+
+  // Sikkim seasons:
+  // Winter (Dec-Feb): cool blue-grey
+  // Spring (Mar-May): fresh green
+  // Monsoon (Jun-Sep): deep teal/green, moody
+  // Autumn (Oct-Nov): amber/terracotta, Himalayan dawn
+
+  var SEASONS = [
+    // Jan, Feb — Winter
+    {a:'#1a2535', b:'#253a52', c:'#4a5560', d:'#7a8a90'},
+    {a:'#1a2535', b:'#253a52', c:'#4a5560', d:'#7a8a90'},
+    // Mar, Apr, May — Spring
+    {a:'#1a3520', b:'#2a5a30', c:'#5a7840', d:'#9ab860'},
+    {a:'#1a3520', b:'#2a5a30', c:'#5a7840', d:'#9ab860'},
+    {a:'#1e3d2f', b:'#2e7a6a', c:'#6b8845', d:'#b4c870'},
+    // Jun, Jul, Aug, Sep — Monsoon
+    {a:'#1a2e28', b:'#1a4a3a', c:'#3a6050', d:'#5a8070'},
+    {a:'#162828', b:'#183c32', c:'#305040', d:'#507060'},
+    {a:'#162828', b:'#183c32', c:'#305040', d:'#507060'},
+    {a:'#1a2e28', b:'#1a4a3a', c:'#3a6050', d:'#5a8070'},
+    // Oct, Nov — Autumn
+    {a:'#2a2018', b:'#504030', c:'#806040', d:'#c48850'},
+    {a:'#2a2018', b:'#504030', c:'#806040', d:'#c48850'},
+    // Dec — Winter
+    {a:'#1a2535', b:'#253a52', c:'#4a5560', d:'#7a8a90'},
+  ];
+
+  var s = SEASONS[month];
+  // Only apply if user hasn't already chosen an ink (gate seen = they've interacted)
+  var seen = sessionStorage.getItem('gate_seen');
+  if (!seen) {
+    // Apply before gate — so gate shows seasonal colours
+    ROOT.style.setProperty('--hero-a', s.a);
+    ROOT.style.setProperty('--hero-b', s.b);
+    ROOT.style.setProperty('--hero-c', s.c);
+    ROOT.style.setProperty('--hero-d', s.d);
+  }
+})();
+
+
+/* ── 6. CURRENTLY READING sync with Library ────────────────
+   Fetches the first book from Open Library Sikkim search
+   and shows it in the "Now" reading card. */
+(function syncNowReading() {
+  var titleEl  = document.getElementById('nowReadingTitle');
+  var authorEl = document.getElementById('nowReadingAuthor');
+  var coverEl  = document.getElementById('nowReadingCover');
+  if (!titleEl) return;
+
+  fetch('https://openlibrary.org/search.json?subject=sikkim&limit=1&fields=key,title,author_name,cover_i,first_publish_year&sort=editions')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var book = d.docs && d.docs[0];
+      if (!book) return;
+      titleEl.textContent = book.title || 'Touring in Sikkim and Tibet';
+      if (authorEl) authorEl.textContent = ((book.author_name||['David Macdonald'])[0]) + (book.first_publish_year ? ' · ' + book.first_publish_year : '');
+      if (coverEl && book.cover_i) {
+        coverEl.innerHTML = '';
+        var img = document.createElement('img');
+        img.src = 'https://covers.openlibrary.org/b/id/' + book.cover_i + '-S.jpg';
+        img.alt = book.title;
+        img.style.cssText = 'width:48px;height:64px;object-fit:cover;border-radius:4px;border:1px solid var(--g3)';
+        coverEl.appendChild(img);
+      }
+    })
+    .catch(function(){});
+})();
+
+
+/* ── 7. KEYBOARD SHORTCUT HINTS ────────────────────────────
+   Show a subtle hint after the user lands on the site
+   that search is available via Ctrl+K */
+(function initKbdHint() {
+  setTimeout(function() {
+    if (!document.body.classList.contains('gate-done')) return;
+    var hint = document.createElement('div');
+    hint.style.cssText = 'position:fixed;bottom:5.5rem;right:1.5rem;z-index:90;background:var(--t-head);color:#fff;border-radius:6px;padding:.42rem .85rem;font-size:.62rem;font-family:var(--sans);opacity:0;pointer-events:none;letter-spacing:.03em;transition:opacity .5s';
+    hint.textContent = 'Ctrl+K to search';
+    document.body.appendChild(hint);
+    setTimeout(function(){ hint.style.opacity='0.8'; },200);
+    setTimeout(function(){ hint.style.opacity='0'; },3500);
+    setTimeout(function(){ hint.remove(); },4200);
+  }, 4000);
+})();
+
 /* ── Initialise ── */
 buildGallery();
 buildPress();
+
+/* ── Animate personal stat bars on scroll ── */
+(function() {
+  var fills = document.querySelectorAll('.psc-bar-fill');
+  if (!fills.length) return;
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        var el = e.target;
+        el.classList.add('animated');
+        el.style.transform = 'scaleX(' + (el.dataset.fill || 1) + ')';
+        obs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  fills.forEach(function(f) { obs.observe(f); });
+})();
+
+/* ── Personal hero silhouette rotation ── */
+(function() {
+  var panels = document.querySelectorAll('.pers-sil');
+  var tags   = document.querySelectorAll('.pht-word');
+  if (!panels.length) return;
+  var cur = 0;
+  var total = panels.length;
+  setInterval(function() {
+    panels[cur].style.opacity = '0';
+    tags[cur].style.opacity   = '0';
+    cur = (cur + 1) % total;
+    panels[cur].style.opacity = '1';
+    tags[cur].style.opacity   = '1';
+  }, 4000);
+})();
+
+/* ── Lock page title permanently ── */
+document.title = 'सन्नी खरेल';
+Object.defineProperty(document, 'title', {
+  get: function() { return 'सन्नी खरेल'; },
+  set: function() { /* no-op — title is fixed */ }
+});
 
 </script>
 </body>
