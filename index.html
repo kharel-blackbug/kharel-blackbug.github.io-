@@ -1290,7 +1290,7 @@ body:not(.gate-active){animation:pageFadeIn .4s ease both}
   position:relative;
   width:100%;
   min-height:500px;
-  background:linear-gradient(160deg,#0e0b08 0%,#1a130c 40%,#120f0a 70%,#0a0806 100%);
+  background:linear-gradient(160deg,#0d0b08 0%,#161210 40%,#0f0d0b 70%,#080706 100%);
   overflow:hidden;
   display:flex;align-items:center;
 }
@@ -1412,7 +1412,7 @@ body:not(.gate-active){animation:pageFadeIn .4s ease both}
       <div class="gs-label">Professional</div>
       <div class="gs-title">Life under<br>the <em>files</em></div>
       <div class="gs-sub">Administration, governance, service — the work behind the files and the decisions they carry.</div>
-      <div class="gs-cta">Enter <span class="gs-cta-arrow">→</span></div>
+      <div class="gs-cta">Open the file <span class="gs-cta-arrow">→</span></div>
     </div>
   </div>
 
@@ -1450,7 +1450,7 @@ body:not(.gate-active){animation:pageFadeIn .4s ease both}
       <div class="gs-label">Personal</div>
       <div class="gs-title">Under the<br><em>Seemal Tree</em></div>
       <div class="gs-sub">Books, pens, writing, and reflections — the private life carried alongside the public one.</div>
-      <div class="gs-cta">Enter <span class="gs-cta-arrow">→</span></div>
+      <div class="gs-cta">Step inside <span class="gs-cta-arrow">→</span></div>
     </div>
   </div>
 
@@ -1472,7 +1472,7 @@ body:not(.gate-active){animation:pageFadeIn .4s ease both}
 <!-- ── Infrastructure ── -->
 <div id="prog"></div>
 <svg class="prog-ring" id="progRing" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" id="progCircle"/></svg>
-<button class="up-btn" id="upBtn" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<button class="up-btn" id="upBtn" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">&uarr;</button>
 
 <!-- ── Search Overlay ── -->
 <div id="search-overlay" role="dialog" aria-label="Search" aria-modal="true">
@@ -1484,8 +1484,8 @@ body:not(.gate-active){animation:pageFadeIn .4s ease both}
     </div>
     <div class="search-results" id="searchResults"></div>
     <div class="search-footer">
-      <span><kbd>↑↓</kbd> navigate</span>
-      <span><kbd>↵</kbd> open</span>
+      <span><kbd>&uarr;&darr;</kbd> navigate</span>
+      <span><kbd>&crarr;</kbd> open</span>
       <span><kbd>Esc</kbd> close</span>
     </div>
   </div>
@@ -1496,17 +1496,17 @@ body:not(.gate-active){animation:pageFadeIn .4s ease both}
 
 <!-- ── Lightbox ── -->
 <div id="lb">
-  <button class="lb-x" id="lb-x">✕</button>
-  <button class="lb-nav" id="lb-prev">‹</button>
+  <button class="lb-x" id="lb-x">&times;</button>
+  <button class="lb-nav" id="lb-prev">&lsaquo;</button>
   <img id="lb-img" src="" alt=""/>
-  <button class="lb-nav" id="lb-next">›</button>
+  <button class="lb-nav" id="lb-next">&rsaquo;</button>
   <div id="lb-cap"></div>
 </div>
 
 <!-- ── Mobile Drawer — dual-section structure ── -->
 <div class="veil" id="veil"></div>
 <div class="drawer" id="drawer" role="navigation" aria-label="Site navigation">
-  <button class="d-x" id="d-x" aria-label="Close menu">✕</button>
+  <button class="d-x" id="d-x" aria-label="Close menu">&times;</button>
   <div class="d-sep" id="dSepPro">Professional</div>
   <a class="d-link pro-drawer-link" href="#about">Profile</a>
   <a class="d-link pro-drawer-link" href="#career">Service Record</a>
@@ -1522,8 +1522,8 @@ body:not(.gate-active){animation:pageFadeIn .4s ease both}
   <a class="d-link personal pers-drawer-link" href="#blog">Writing</a>
   <a class="d-link" href="#contact">Contact</a>
   <!-- Switch button in drawer -->
-  <button class="d-link" id="dSwitch" style="text-align:left;font-size:.84rem;color:var(--pro-lt);margin-top:.5rem">⇄ Switch section</button>
-  <button class="d-link" id="dGateReturn" style="text-align:left;font-size:.84rem;color:var(--t-muted);margin-top:.25rem">⌂ Return to gate</button>
+  <button class="d-link" id="dSwitch" style="text-align:left;font-size:.84rem;color:var(--pro-lt);margin-top:.5rem">&#x21C4; Switch section</button>
+  <button class="d-link" id="dGateReturn" style="text-align:left;font-size:.84rem;color:var(--t-muted);margin-top:.25rem">&#8962; Return to gate</button>
 </div>
 
 <!-- ═══════════════════════════════════════════════════════
@@ -1644,111 +1644,155 @@ body:not(.gate-active){animation:pageFadeIn .4s ease both}
 <section id="top-pers" class="hero hero-pers">
   <div class="hero-grain"></div>
 
-  <!-- Rotating personal silhouette layer — fountain pen, book, inkpot, thought, mountain -->
+  <!-- Rotating personal silhouette layer — 4 panels, bold enough to read on dark bg -->
   <div class="pers-silhouettes" id="persSilhouettes" aria-hidden="true">
-    <!-- Each panel fades in/out via JS; only one visible at a time -->
 
-    <!-- Panel 0: Fountain pen silhouette -->
+    <!-- ─── Panel 0: Fountain pen — large diagonal, clearly legible ─── -->
     <svg class="pers-sil" id="psil-0" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <!-- Long diagonal pen barrel -->
-      <g transform="translate(680,80) rotate(32)">
-        <rect x="-12" y="0" width="24" height="320" rx="10" fill="rgba(255,255,255,.04)"/>
-        <rect x="-12" y="0" width="24" height="320" rx="10" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.2"/>
-        <rect x="-8" y="2" width="8" height="310" rx="4" fill="rgba(255,255,255,.025)"/>
-        <rect x="-13" y="310" width="26" height="30" rx="4" fill="rgba(255,255,255,.06)"/>
-        <polygon points="-10,340 10,340 1,390" fill="rgba(255,255,255,.08)"/>
-        <line x1="1" y1="355" x2="1" y2="390" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
-        <rect x="-6" y="308" width="12" height="2" fill="rgba(255,255,255,.12)"/>
-        <rect x="-14" y="-10" width="28" height="14" rx="5" fill="rgba(255,255,255,.06)"/>
+      <!-- Pen barrel — thick, angled 38° across viewport centre -->
+      <g transform="translate(720,450) rotate(38)">
+        <!-- Body -->
+        <rect x="-22" y="-360" width="44" height="420" rx="18" fill="rgba(255,255,255,.11)"/>
+        <rect x="-22" y="-360" width="44" height="420" rx="18" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+        <!-- Sheen -->
+        <rect x="-16" y="-352" width="12" height="404" rx="6" fill="rgba(255,255,255,.07)"/>
+        <!-- Clip -->
+        <rect x="10" y="-355" width="7" height="340" rx="3.5" fill="rgba(255,255,255,.14)"/>
+        <ellipse cx="13" cy="-14" rx="8" ry="8" fill="rgba(255,255,255,.12)"/>
+        <!-- Cap ring -->
+        <rect x="-24" y="-50" width="48" height="8" rx="3" fill="rgba(255,255,255,.2)"/>
+        <!-- Grip section — slightly narrower -->
+        <rect x="-19" y="56" width="38" height="55" rx="8" fill="rgba(255,255,255,.09)"/>
+        <rect x="-19" y="56" width="38" height="55" rx="8" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+        <!-- Steel ring -->
+        <rect x="-22" y="108" width="44" height="7" rx="3" fill="rgba(255,255,255,.22)"/>
+        <!-- Nib taper -->
+        <path d="M-16,115 L16,115 L4,175 L-4,175 Z" fill="rgba(255,255,255,.18)"/>
+        <!-- Nib slit -->
+        <line x1="0" y1="130" x2="0" y2="175" stroke="rgba(0,0,0,.3)" stroke-width="2"/>
+        <!-- Blind cap -->
+        <rect x="-22" y="-360" width="44" height="30" rx="12" fill="rgba(255,255,255,.18)"/>
       </g>
-      <!-- Ink drop at nib -->
-      <ellipse cx="862" cy="500" rx="5" ry="7" fill="rgba(255,255,255,.09)"/>
-      <!-- Subtle ink flowing -->
-      <path d="M862 506 Q858 530 850 560 Q840 595 845 630" stroke="rgba(255,255,255,.05)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Ink drop at nib tip -->
+      <ellipse cx="822" cy="594" rx="9" ry="13" fill="rgba(255,255,255,.18)"/>
+      <!-- Ink trail -->
+      <path d="M822 606 Q816 640 808 678 Q800 720 804 760" stroke="rgba(255,255,255,.1)" stroke-width="5" fill="none" stroke-linecap="round"/>
     </svg>
 
-    <!-- Panel 1: Open book silhouette -->
+    <!-- ─── Panel 1: Open book — centred, large, clearly readable ─── -->
     <svg class="pers-sil" id="psil-1" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" style="opacity:0">
-      <g transform="translate(720,300)">
+      <g transform="translate(720,440)">
         <!-- Left page -->
-        <path d="M-220,-160 Q-180,-180 -10,-165 L-10,200 Q-180,215 -220,195 Z" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+        <path d="M-280,-210 Q-220,-235 -12,-215 L-12,240 Q-225,265 -280,238 Z"
+          fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
         <!-- Right page -->
-        <path d="M10,-165 Q180,-180 220,-160 L220,195 Q180,215 10,200 Z" fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-        <!-- Spine -->
-        <rect x="-10" y="-168" width="20" height="370" rx="2" fill="rgba(255,255,255,.06)"/>
-        <!-- Text lines left page -->
-        <line x1="-190" y1="-80" x2="-30" y2="-78" stroke="rgba(255,255,255,.05)" stroke-width="1.2"/>
-        <line x1="-190" y1="-55" x2="-30" y2="-54" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-        <line x1="-190" y1="-30" x2="-30" y2="-30" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-        <line x1="-190" y1="-5"  x2="-30" y2="-5"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-        <line x1="-190" y1="20"  x2="-80" y2="20"  stroke="rgba(255,255,255,.03)" stroke-width="1"/>
-        <line x1="-190" y1="45"  x2="-30" y2="45"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-        <line x1="-190" y1="70"  x2="-30" y2="70"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-        <line x1="-190" y1="95"  x2="-120" y2="95" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
-        <!-- Text lines right page -->
-        <line x1="30" y1="-80" x2="190" y2="-78" stroke="rgba(255,255,255,.05)" stroke-width="1.2"/>
-        <line x1="30" y1="-55" x2="190" y2="-54" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-        <line x1="30" y1="-30" x2="190" y2="-30" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-        <line x1="30" y1="-5"  x2="190" y2="-5"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-        <line x1="30" y1="20"  x2="150" y2="20"  stroke="rgba(255,255,255,.03)" stroke-width="1"/>
-        <line x1="30" y1="45"  x2="190" y2="45"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-        <line x1="30" y1="70"  x2="190" y2="70"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-        <line x1="30" y1="95"  x2="130" y2="95"  stroke="rgba(255,255,255,.03)" stroke-width="1"/>
-        <!-- Page curl at bottom right -->
-        <path d="M155,195 Q195,175 220,195 Q210,220 190,215 Q170,210 155,195Z" fill="rgba(255,255,255,.05)"/>
+        <path d="M12,-215 Q220,-235 280,-210 L280,238 Q225,265 12,240 Z"
+          fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.13)" stroke-width="1.5"/>
+        <!-- Spine shadow -->
+        <rect x="-12" y="-220" width="24" height="465" rx="3" fill="rgba(0,0,0,.18)"/>
+        <!-- Spine highlight -->
+        <rect x="-4" y="-218" width="8" height="462" rx="2" fill="rgba(255,255,255,.1)"/>
+        <!-- Left text lines -->
+        <line x1="-250" y1="-120" x2="-28" y2="-118" stroke="rgba(255,255,255,.14)" stroke-width="1.8"/>
+        <line x1="-250" y1="-88"  x2="-28" y2="-87"  stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <line x1="-250" y1="-56"  x2="-28" y2="-56"  stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <line x1="-250" y1="-24"  x2="-28" y2="-24"  stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <line x1="-250" y1="8"    x2="-100" y2="8"   stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>
+        <line x1="-250" y1="40"   x2="-28" y2="40"   stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <line x1="-250" y1="72"   x2="-28" y2="72"   stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <line x1="-250" y1="104"  x2="-140" y2="104" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>
+        <line x1="-250" y1="136"  x2="-28" y2="136"  stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <line x1="-250" y1="168"  x2="-28" y2="168"  stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <!-- Right text lines -->
+        <line x1="28" y1="-120" x2="250" y2="-118" stroke="rgba(255,255,255,.14)" stroke-width="1.8"/>
+        <line x1="28" y1="-88"  x2="250" y2="-87"  stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <line x1="28" y1="-56"  x2="250" y2="-56"  stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <line x1="28" y1="-24"  x2="250" y2="-24"  stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <line x1="28" y1="8"    x2="180" y2="8"    stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>
+        <line x1="28" y1="40"   x2="250" y2="40"   stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <line x1="28" y1="72"   x2="250" y2="72"   stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <line x1="28" y1="104"  x2="200" y2="104"  stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>
+        <line x1="28" y1="136"  x2="250" y2="136"  stroke="rgba(255,255,255,.1)"  stroke-width="1.4"/>
+        <line x1="28" y1="168"  x2="170" y2="168"  stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>
+        <!-- Page curl bottom-right -->
+        <path d="M200,238 Q248,210 280,238 Q266,275 240,268 Q214,262 200,238Z" fill="rgba(255,255,255,.1)"/>
       </g>
     </svg>
 
-    <!-- Panel 2: Ink bottle silhouette (tilted, pouring) -->
+    <!-- ─── Panel 2: Ink bottle — upright, prominent, label visible ─── -->
     <svg class="pers-sil" id="psil-2" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" style="opacity:0">
-      <g transform="translate(750,350) rotate(-38)">
+      <!-- Bottle centred at 720, 400 — upright, large -->
+      <g transform="translate(720,400)">
         <!-- Bottle body -->
-        <rect x="-55" y="-100" width="110" height="120" rx="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.07)" stroke-width="1.2"/>
+        <rect x="-90" y="-120" width="180" height="210" rx="16"
+          fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.2)" stroke-width="1.8"/>
+        <!-- Glass sheen — left strip -->
+        <rect x="-82" y="-112" width="24" height="192" rx="8" fill="rgba(255,255,255,.07)"/>
+        <!-- Ink level inside — dark bottom third -->
+        <rect x="-88" y="50" width="176" height="38" rx="0" fill="rgba(0,0,0,.2)"/>
+        <!-- Ink surface line -->
+        <line x1="-88" y1="50" x2="88" y2="50" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
         <!-- Label -->
-        <rect x="-40" y="-80" width="80" height="55" rx="4" fill="rgba(255,255,255,.04)"/>
-        <line x1="-32" y1="-62" x2="32" y2="-62" stroke="rgba(255,255,255,.07)" stroke-width="1.2"/>
-        <line x1="-32" y1="-46" x2="32" y2="-46" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-        <line x1="-32" y1="-30" x2="18" y2="-30" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-        <!-- Ink level -->
-        <rect x="-54" y="5" width="108" height="12" rx="0" fill="rgba(255,255,255,.07)"/>
+        <rect x="-62" y="-96" width="124" height="108" rx="6"
+          fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+        <!-- Label corner brackets -->
+        <path d="M-62,-96 L-62,-76 M-62,-96 L-42,-96" stroke="rgba(255,255,255,.32)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M62,-96 L62,-76 M62,-96 L42,-96"   stroke="rgba(255,255,255,.32)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <!-- Label lines -->
+        <line x1="-48" y1="-68" x2="48" y2="-68" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+        <line x1="-48" y1="-48" x2="48" y2="-48" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>
+        <line x1="-48" y1="-28" x2="32" y2="-28" stroke="rgba(255,255,255,.18)" stroke-width="1.4"/>
+        <line x1="-48" y1="-8"  x2="48" y2="-8"  stroke="rgba(255,255,255,.18)" stroke-width="1.4"/>
         <!-- Neck -->
-        <rect x="-22" y="-125" width="44" height="30" rx="4" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+        <rect x="-34" y="-172" width="68" height="56" rx="8"
+          fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+        <rect x="-28" y="-168" width="16" height="48" rx="6" fill="rgba(255,255,255,.09)"/>
         <!-- Cap -->
-        <rect x="-26" y="-140" width="52" height="18" rx="6" fill="rgba(255,255,255,.07)"/>
-        <!-- Ink stream pouring out -->
-        <path d="M0,-125 Q-5,-95 -15,-60 Q-28,-20 -40,30 Q-55,85 -60,140" stroke="rgba(255,255,255,.07)" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <rect x="-42" y="-210" width="84" height="42" rx="12"
+          fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>
+        <!-- Cap top sheen -->
+        <rect x="-32" y="-206" width="44" height="14" rx="6" fill="rgba(255,255,255,.18)"/>
+        <!-- Cap–neck ring -->
+        <rect x="-42" y="-172" width="84" height="5" rx="2" fill="rgba(0,0,0,.2)"/>
       </g>
-      <!-- Ink pool spreading -->
-      <ellipse cx="680" cy="660" rx="120" ry="18" fill="rgba(255,255,255,.04)"/>
-      <!-- Wisps -->
-      <path d="M560,660 Q520,652 480,658 Q440,664 400,658" stroke="rgba(255,255,255,.04)" stroke-width="12" fill="none" stroke-linecap="round"/>
-      <path d="M580,668 Q540,676 500,672 Q460,668 420,674" stroke="rgba(255,255,255,.03)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <!-- Ink puddle at base of bottle -->
+      <ellipse cx="720" cy="698" rx="160" ry="22" fill="rgba(255,255,255,.1)"/>
+      <ellipse cx="720" cy="698" rx="120" ry="15" fill="rgba(255,255,255,.08)"/>
+      <!-- Ink drip connecting bottle to puddle -->
+      <path d="M720 546 Q718 580 716 620 Q714 655 718 680" stroke="rgba(255,255,255,.12)" stroke-width="6" fill="none" stroke-linecap="round"/>
     </svg>
 
-    <!-- Panel 3: Mountain + thought / contemplation silhouette -->
+    <!-- ─── Panel 3: Mountains + prayer flags — bold ridges ─── -->
     <svg class="pers-sil" id="psil-3" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" style="opacity:0">
-      <!-- Mountain ridges -->
-      <path d="M0 900 L0 580 L80 540 L180 560 L280 480 L380 510 L480 420 L560 450 L660 360 L720 320 L780 360 L880 430 L980 390 L1080 440 L1180 400 L1280 450 L1380 420 L1440 440 L1440 900 Z" fill="rgba(255,255,255,.04)"/>
-      <path d="M0 900 L0 640 L120 610 L240 630 L360 580 L480 600 L600 550 L720 530 L840 555 L960 530 L1080 555 L1200 530 L1320 548 L1440 535 L1440 900 Z" fill="rgba(255,255,255,.03)"/>
-      <!-- Prayer flags strung across -->
-      <polyline points="200,500 280,488 360,496 440,484 520,492 600,480" stroke="rgba(255,255,255,.06)" stroke-width="1" fill="none"/>
-      <polyline points="600,480 680,472 760,480 840,468 920,476 1000,465" stroke="rgba(255,255,255,.05)" stroke-width="1" fill="none"/>
-      <!-- Flag triangles on string -->
-      <polygon points="280,488 294,488 287,502" fill="rgba(255,255,255,.06)"/>
-      <polygon points="360,496 374,496 367,510" fill="rgba(255,255,255,.05)"/>
-      <polygon points="440,484 454,484 447,498" fill="rgba(255,255,255,.06)"/>
-      <polygon points="520,492 534,492 527,506" fill="rgba(255,255,255,.05)"/>
-      <polygon points="680,472 694,472 687,486" fill="rgba(255,255,255,.06)"/>
-      <polygon points="760,480 774,480 767,494" fill="rgba(255,255,255,.05)"/>
-      <polygon points="840,468 854,468 847,482" fill="rgba(255,255,255,.06)"/>
-      <polygon points="920,476 934,476 927,490" fill="rgba(255,255,255,.05)"/>
-      <!-- Thought bubble / contemplation circles -->
-      <circle cx="300" cy="280" r="80" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1.2"/>
-      <circle cx="300" cy="280" r="55" fill="none" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
-      <circle cx="300" cy="280" r="30" fill="rgba(255,255,255,.025)"/>
-      <circle cx="258" cy="348" r="12" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="1"/>
-      <circle cx="240" cy="376" r="6" fill="rgba(255,255,255,.04)"/>
+      <!-- Far ridge — lightest -->
+      <path d="M0 900 L0 560 L100 510 L220 540 L340 465 L460 492 L580 415 L680 380 L720 345 L760 380 L860 440 L980 395 L1100 450 L1220 405 L1340 455 L1440 420 L1440 900 Z"
+        fill="rgba(255,255,255,.07)"/>
+      <!-- Mid ridge -->
+      <path d="M0 900 L0 640 L140 600 L280 625 L420 575 L560 600 L700 545 L840 570 L980 535 L1120 560 L1260 525 L1440 550 L1440 900 Z"
+        fill="rgba(255,255,255,.1)"/>
+      <!-- Near ridge — boldest -->
+      <path d="M0 900 L0 720 L180 695 L360 715 L540 685 L720 700 L900 672 L1080 692 L1260 665 L1440 682 L1440 900 Z"
+        fill="rgba(255,255,255,.13)"/>
+      <!-- Ridge lines (outlines only) -->
+      <polyline points="0,560 100,510 220,540 340,465 460,492 580,415 680,380 720,345 760,380 860,440 980,395 1100,450 1220,405 1340,455 1440,420"
+        fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+      <!-- Prayer flag string -->
+      <polyline points="250,470 340,458 430,466 520,454 610,462 700,450 790,458 880,446"
+        fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>
+      <!-- Flag triangles -->
+      <polygon points="340,458 358,458 349,478" fill="rgba(255,255,255,.22)"/>
+      <polygon points="430,466 448,466 439,486" fill="rgba(255,255,255,.18)"/>
+      <polygon points="520,454 538,454 529,474" fill="rgba(255,255,255,.22)"/>
+      <polygon points="610,462 628,462 619,482" fill="rgba(255,255,255,.18)"/>
+      <polygon points="700,450 718,450 709,470" fill="rgba(255,255,255,.22)"/>
+      <polygon points="790,458 808,458 799,478" fill="rgba(255,255,255,.18)"/>
+      <!-- OM symbol — visible -->
+      <text x="720" y="310" font-size="72" fill="rgba(255,255,255,.1)" font-family="serif" text-anchor="middle">ॐ</text>
+      <!-- Peak triangle -->
+      <polygon points="700,345 720,295 740,345" fill="rgba(255,255,255,.16)"/>
+      <polygon points="710,345 720,318 730,345" fill="rgba(255,255,255,.22)"/>
     </svg>
+
   </div>
 
   <!-- Himalayan ridgeline always present underneath -->
@@ -2126,9 +2170,9 @@ body:not(.gate-active){animation:pageFadeIn .4s ease both}
         <p class="body">Tiger's Library is a personal catalogue curated by Sunny Kharel — books that span literature, public policy, Himalayan history, technology, philosophy, and everyday life. The library takes its name from a personal epithet: the tiger, Sikkim's state animal, moving with patience and precision.</p>
         <p class="body" style="margin-top:1rem">The Sikkim Collection holds titles by and about the people, land, and governance of the northeastern Himalayan state. The catalogue is maintained as a living document with reading status, genre, and notes.</p>
         <div class="lib-stats rv d1">
-          <div class="lib-stat"><div class="lib-stat-n">📚</div><div class="lib-stat-l">Catalogued</div></div>
-          <div class="lib-stat"><div class="lib-stat-n">🏔</div><div class="lib-stat-l">Sikkim Collection</div></div>
-          <div class="lib-stat"><div class="lib-stat-n">🔖</div><div class="lib-stat-l">Reading Notes</div></div>
+          <div class="lib-stat"><div class="lib-stat-n" style="font-size:1.2rem">&#128218;</div><div class="lib-stat-l">Catalogued</div></div>
+          <div class="lib-stat"><div class="lib-stat-n" style="font-size:1.2rem">&#127956;</div><div class="lib-stat-l">Sikkim Collection</div></div>
+          <div class="lib-stat"><div class="lib-stat-n" style="font-size:1.2rem">&#128278;</div><div class="lib-stat-l">Reading Notes</div></div>
         </div>
         <a href="https://kharel-blackbug.github.io/tiger-library/" target="_blank" class="lib-go rv d2">
           Open Tiger's Library
@@ -2159,8 +2203,8 @@ body:not(.gate-active){animation:pageFadeIn .4s ease both}
   <div class="ink-panel-hero">
 
     <!-- ── The ink SVG art — positioned absolutely, covers entire panel ── -->
-    <svg class="ink-scene-svg" id="inkSceneSVG" viewBox="100 0 1100 700"
-      xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <svg class="ink-scene-svg" id="inkSceneSVG" viewBox="0 0 1200 640"
+      xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <defs>
         <!-- Ink spread gradient — radiates from spill point -->
         <radialGradient id="spillGrad" cx="62%" cy="72%" r="55%">
@@ -2382,7 +2426,7 @@ body:not(.gate-active){animation:pageFadeIn .4s ease both}
       <div class="pens-g" style="margin-top:1.5rem">
         <div class="rv">
           <p class="body" style="max-width:none;color:rgba(255,255,255,.62)">There is something unhurried about writing with a fountain pen — the deliberateness of the nib against paper, the consideration required before ink flows. After years of engineering and administration, the fountain pen remains a quiet counterpoint: analogue, tactile, and irreducibly personal.</p>
-          <p class="body" style="max-width:none;margin-top:1rem;color:rgba(255,255,255,.3);font-style:italic">↓ Clicking an ink swatch changes this site's accent colour.</p>
+          <p class="body" style="max-width:none;margin-top:1rem;color:rgba(255,255,255,.3);font-style:italic">&darr; Clicking an ink swatch changes this site's accent colour.</p>
         </div>
         <div class="ci rv d2">
           <div class="ci-lbl">
@@ -2616,7 +2660,7 @@ body:not(.gate-active){animation:pageFadeIn .4s ease both}
     <div class="foot-disc">Personal website. Views expressed are personal and do not represent the Government of Sikkim or any department thereof.</div>
   </div>
   <div class="foot-right">
-    <a class="foot-admin" href="admin.html" target="_blank" title="Content Manager">⚙ Admin</a>
+    <a class="foot-admin" href="admin.html" target="_blank" title="Content Manager">&#9881; Admin</a>
     <div class="foot-security">HTTPS · CSP · Secure Headers</div>
   </div>
 </footer>
